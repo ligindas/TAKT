@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cipher — мессенджер для личных разговоров</title>
+    <meta
+      name="description"
+      content="Попробуйте локальный чат, ответы и реакции в Cipher для Mac или в браузере."
+    />
+    <meta name="theme-color" content="#031325" />
+    <meta
+      property="og:title"
+      content="Cipher — мессенджер для личных разговоров"
+    />
+    <meta
+      property="og:description"
+      content="Попробуйте локальный чат, ответы и реакции в Cipher для Mac или в браузере."
+    />
+    <link rel="icon" href="art/app.png" />
+    <link rel="preload" href="art/hero.webp" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body id="top">
+    <main>
+      <div class="hero">
+        <header>
+          <div class="logo">
+            <img width="44" height="44" alt="" src="art/app.png" />Cipher
+          </div>
+          <nav aria-label="О Cipher">
+            <a href="#chat">Переписка</a><a href="#privacy">Приватность</a>
+          </nav>
+          <a class="pill" href="#download"
+            >Скачать для Mac <span aria-hidden="true">↓</span></a
+          >
+        </header>
+        <h1>Между <i>нами.</i></h1>
+        <p>Мессенджер для личных разговоров</p>
+        <a class="try" href="downloads/Cipher-demo.html"
+          >Открыть демочат <span>↗</span></a
+        >
+        <a class="down" aria-label="О переписке" href="#chat">↓</a>
+      </div>
+      <section id="chat">
+        <div>
+          <h2>С полуслова.<br /><i>Или сердцем.</i></h2>
+          <p>
+            Ответьте на конкретное сообщение, если в чате уже сменили тему. А
+            когда всё понятно без слов, оставьте реакцию.
+          </p>
+        </div>
+        <div class="chat" role="group" aria-label="Пример диалога">
+          <div class="row">
+            <div class="ava">А</div>
+            Аня
+          </div>
+          <div class="b">Встретим рассвет у моря?<small>22:04</small></div>
+          <div class="b me">В пять у маяка?<small>22:05</small></div>
+          <div class="b">
+            Я возьму кофе<small>22:05</small
+            ><button
+              class="love"
+              aria-pressed="true"
+              aria-label="Реакция на сообщение"
+            >
+              ♥
+            </button>
+          </div>
+        </div>
+      </section>
+      <div id="download" class="offline">
+        <h2>Cipher <i>для Mac.</i></h2>
+        <p>
+          Офлайн-сборка для знакомства с интерфейсом. Пишите в локальном чате,
+          отвечайте на реплики, меняйте текст и добавляйте реакции. История
+          исчезнет после закрытия окна.
+        </p>
+        <div>
+          <a href="downloads/Cipher-Offline-Mac.zip" download class="pill"
+            >Скачать для Mac ↓</a
+          ><a href="downloads/Cipher-demo.html" class="try">В браузере ↗</a>
+        </div>
+        <small>macOS 13+ · Intel и Apple Silicon · ZIP, 2,9 МБ</small>
+        <small
+          >Сборка без подписи Developer ID и нотариализации Apple. macOS может
+          заблокировать запуск.</small
+        >
+      </div>
+      <article id="privacy">
+        <svg
+          aria-hidden="true"
+          width="66"
+          height="76"
+          viewBox="0 0 66 76"
+          fill="none"
+          stroke="#afdaff"
+          stroke-width="2.2"
+        >
+          <rect x="8" y="31" width="50" height="39" rx="12" />
+          <path d="M17 31V21a16 16 0 0 1 32 0v10m-16 17v9" />
+          <circle cx="33" cy="48" r="3" fill="#afdaff" />
+        </svg>
+        <h2>Разговор <i>на устройстве.</i></h2>
+        <p>
+          В этом выпуске нет регистрации и подключения к серверу. Всё, что вы
+          вводите, остаётся в памяти приложения до закрытия окна.
+        </p>
+        <p>
+          Обмен сообщениями с другими людьми пока недоступен. Не используйте
+          локальный чат для хранения важных записей.
+        </p>
+      </article>
+    </main>
+    <footer>
+      <div class="logo">
+        <img width="44" height="44" alt="" src="art/app.png" />Cipher
+      </div>
+      <a href="#top">К началу　↑</a>
+    </footer>
+  </body>
+</html>

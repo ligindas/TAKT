@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';form-action 'none';base-uri 'none'"
+    />
+    <title>Cipher · Офлайн-демо</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.42 system-ui,
+          sans-serif;
+        background:
+          radial-gradient(ellipse at 30% 10%, #21476a, transparent 58%), #031325;
+        color: #eef7ff;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+      }
+      main {
+        width: min(100%, 600px);
+        background: #091e33;
+        border-radius: 32px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        height: min(90svh, 820px);
+        box-shadow: 0 40px 90px #0003;
+      }
+      header,
+      form,
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        justify-content: space-between;
+      }
+      h1 {
+        font: 34px Georgia;
+        margin: 0;
+      }
+      p {
+        font-size: 14px;
+        color: #c1d7ec;
+        margin: 12px 0;
+      }
+      button,
+      input {
+        font: inherit;
+        padding: 12px 15px;
+        border: 0;
+        border-radius: 30px;
+        color: inherit;
+        background: #203d59;
+        cursor: pointer;
+      }
+      input {
+        cursor: text;
+        flex: 1;
+        min-width: 0;
+      }
+      input::placeholder {
+        color: #bad0e6;
+      }
+      button:hover {
+        background: #38628b;
+      }
+      #messages {
+        overflow: auto;
+        flex: 1;
+        padding: 8px 8px 14px 0;
+        scrollbar-width: thin;
+      }
+      .entry {
+        width: fit-content;
+        max-width: 90%;
+        margin-top: 15px;
+        overflow-wrap: anywhere;
+      }
+      .me {
+        margin-left: auto;
+      }
+      .text {
+        background: #29445e;
+        border-radius: 24px 24px 24px 4px;
+        padding: 14px 19px;
+      }
+      .me .text,
+      form button {
+        background: #c9e6ff;
+        color: #092644;
+        border-radius: 24px 24px 4px 24px;
+      }
+      form button {
+        border-radius: 50px;
+      }
+      form button:hover {
+        background: white;
+      }
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .tools button {
+        background: none;
+        color: #b9d1e6;
+        padding: 6px 9px;
+        font-size: 14px;
+        min-height: 38px;
+      }
+      .tools .heart {
+        font-size: 20px;
+      }
+      .heart[aria-pressed="true"] {
+        color: #ffb1bc;
+      }
+      .me .tools {
+        justify-content: end;
+      }
+      q {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 6px;
+        opacity: 0.76;
+      }
+      #quote {
+        font-size: 14px;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #cancel {
+        margin: 6px;
+        padding: 4px 10px;
+      }
+      @media (max-width: 620px) {
+        main {
+          height: 100dvh;
+          border-radius: 0;
+          padding: 16px;
+        }
+        header button {
+          font-size: 13px;
+        }
+        form button {
+          padding-inline: 13px;
+        }
+        form {
+          gap: 7px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Cipher</h1>
+        <button id="restart">Начать заново</button>
+      </header>
+      <p>
+        Демочат с Аней. Нажмите «Ответить» или поставьте сердечко. Сообщения
+        видны только здесь и исчезнут после перезагрузки.
+      </p>
+      <div id="messages" role="log" aria-label="Пример диалога"></div>
+      <div class="row">
+        <div id="quote"></div>
+        <button hidden id="cancel" aria-label="Отменить ответ">×</button>
+      </div>
+      <form autocomplete="off">
+        <input
+          required
+          maxlength="800"
+          aria-label="Текст сообщения"
+          placeholder="Сообщение"
+        /><button type="submit">Отправить</button>
+      </form>
+    </main>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        log = $("#messages"),
+        field = $("input");
+      let reply = "";
+      function pick(text) {
+        reply = text;
+        $("#quote").textContent = text ? "Ответ на «" + text + "»" : "";
+        $("#cancel").hidden = !text;
+      }
+      function message(text, me = false, liked = false) {
+        const el = document.createElement("div");
+        el.className = me ? "entry me" : "entry";
+        el.innerHTML =
+          '<div class="text"></div><div class="tools"><button class="heart" aria-label="Нравится"></button><button class="reply">Ответить</button></div>';
+        const heart = el.querySelector(".heart");
+        function react() {
+          heart.textContent = liked ? "♥" : "♡";
+          heart.setAttribute("aria-pressed", String(liked));
+        }
+        react();
+        heart.onclick = () => {
+          liked = !liked;
+          react();
+        };
+        el.querySelector(".reply").onclick = () => {
+          pick(text);
+          field.focus();
+        };
+        const bubble = el.querySelector(".text");
+        if (reply) {
+          let quote = document.createElement("q");
+          quote.textContent = reply;
+          bubble.append(quote);
+        }
+        bubble.append(text);
+        log.append(el);
+        log.scrollTop = log.scrollHeight;
+      }
+      $("form").onsubmit = (e) => {
+        e.preventDefault();
+        if (!field.value.trim()) return;
+        message(field.value.trim(), true);
+        field.value = "";
+        pick("");
+        field.focus();
+      };
+      $("#cancel").onclick = () => pick("");
+      function reset() {
+        log.replaceChildren();
+        pick("");
+        field.value = "";
+        message("Встретим рассвет у моря?");
+        message("В пять у маяка?", true);
+        message("Я возьму кофе", false, true);
+      }
+      $("#restart").onclick = reset;
+      reset();
+    </script>
+  </body>
+</html>

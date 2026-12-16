@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#590b09" />
+    <title>Шум зёрен · Кофейня</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="mark.svg" />
+    <meta
+      name="description"
+      content="Концепция вымышленной кофейни. Меню, напитки и выпечка."
+    />
+  </head>
+  <body id="top">
+    <main>
+      <div class="hero">
+        <header>
+          <a href="#top" aria-label="Шум зёрен"
+            ><img src="mark.svg" alt=""
+          /></a>
+          <nav>
+            <a href="#menu">Меню</a><a href="#story">О кофейне</a
+            ><a href="#visit">Как найти</a>
+          </nav>
+        </header>
+        <div class="name">
+          <h1>Шум<br />зёрен</h1>
+          <a class="button" href="#menu">Смотреть меню <span>↘</span></a>
+        </div>
+      </div>
+      <section id="menu">
+        <div>
+          <p class="eyebrow">01　 /　 Меню</p>
+          <h2>Что вам<br />сегодня?</h2>
+        </div>
+        <div class="options">
+          <div class="buttons" role="group" aria-label="Категории меню">
+            <button aria-pressed="true" data-group="coffee">Кофе</button
+            ><button aria-pressed="false" data-group="other">Без кофе</button
+            ><button aria-pressed="false" data-group="bake">Выпечка</button>
+          </div>
+          <div aria-live="polite">
+            <dl id="coffee">
+              <dt>Эспрессо<small>30 мл</small></dt>
+              <dd>150 ₽</dd>
+              <dt>Капучино<small>250 мл</small></dt>
+              <dd>240 ₽</dd>
+              <dt>Флэт уайт<small>200 мл</small></dt>
+              <dd>270 ₽</dd>
+              <dt>Латте с фиником<small>350 мл</small></dt>
+              <dd>320 ₽</dd>
+            </dl>
+            <dl id="other" hidden>
+              <dt>Какао<small>300 мл</small></dt>
+              <dd>260 ₽</dd>
+              <dt>Матча с молоком<small>300 мл</small></dt>
+              <dd>320 ₽</dd>
+              <dt>Чай с облепихой<small>400 мл</small></dt>
+              <dd>250 ₽</dd>
+            </dl>
+            <dl id="bake" hidden>
+              <dt>Круассан<small>На сливочном масле</small></dt>
+              <dd>190 ₽</dd>
+              <dt>Булочка с корицей<small>С ванильным кремом</small></dt>
+              <dd>230 ₽</dd>
+              <dt>Лимонный кекс<small>С сахарной глазурью</small></dt>
+              <dd>180 ₽</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+      <section id="story">
+        <div class="detail"></div>
+        <div>
+          <p class="eyebrow">02　 /　 О кофейне</p>
+          <h2>Слышите?</h2>
+          <p>
+            Это зёрна пересыпаются в кофемолку. Через минуту зашипит молоко,
+            звякнет ложечка и за стойкой назовут ваше имя.
+          </p>
+          <p>
+            Мы любим это короткое время до первого глотка. Почитайте пару
+            страниц у окна или поболтайте с бариста, пока готовится кофе.
+          </p>
+        </div>
+      </section>
+      <section id="visit">
+        <div>
+          <p class="eyebrow">03　 /　 Как найти</p>
+          <h2>Заходите<br />на шум.</h2>
+        </div>
+        <div>
+          <h3>Тихий переулок, 7</h3>
+          <p>
+            Во двор под аркой, затем налево к бордовой двери с тремя волнами.
+          </p>
+          <p>В будни с 8 до 20<br />В выходные с 9 до 21</p>
+          <small>Дизайн-концепция. Кофейня и адрес вымышлены.</small>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <img src="mark.svg" alt="" />Шум зёрен<a href="#top">Наверх ↑</a>
+    </footer>
+    <script>
+      for (const button of document.querySelectorAll("button")) {
+        button.addEventListener("click", () => {
+          for (const item of document.querySelectorAll("button"))
+            item.setAttribute("aria-pressed", String(button === item));
+          for (const list of document.querySelectorAll("dl"))
+            list.hidden = list.id !== button.dataset.group;
+        });
+      }
+    </script>
+  </body>
+</html>

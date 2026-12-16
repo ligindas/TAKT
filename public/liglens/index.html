@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LigLens — умные очки HeyCyan и iPhone</title>
+    <meta
+      name="description"
+      content="Знакомство с прототипом LigLens для iOS. Подключение очков, заряд и съёмка."
+    />
+    <meta name="theme-color" content="#f6f7f1" />
+    <meta property="og:title" content="LigLens — умные очки HeyCyan и iPhone" />
+    <meta
+      property="og:description"
+      content="Знакомство с прототипом LigLens для iOS. Подключение очков, заряд и съёмка."
+    />
+    <link rel="icon" href="art/icon.svg" />
+    <link rel="preload" href="art/hero.webp" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body id="top">
+    <header>
+      <div class="logo">
+        <svg
+          aria-hidden="true"
+          width="58"
+          viewBox="0 0 84 38"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="6"
+        >
+          <circle cx="22" cy="19" r="15" />
+          <circle cx="62" cy="19" r="15" />
+          <path d="M37 19h10M0 19h7m70 0h7" /></svg
+        >LigLens
+      </div>
+      <nav aria-label="О LigLens">
+        <a href="#features">Возможности</a
+        ><a href="#development">Ход разработки</a>
+      </nav>
+      <a class="status" href="#download"
+        >Скачать <span aria-hidden="true">↓</span></a
+      >
+    </header>
+    <main>
+      <div class="hero">
+        <div
+          class="frames"
+          role="group"
+          aria-label="Художественные иллюстрации"
+        >
+          <img
+            class="active"
+            src="art/hero.webp"
+            alt="В линзах умных очков отражаются горы"
+            fetchpriority="high"
+          /><img
+            src="art/trail.webp"
+            alt="Тропа над облаками"
+            loading="lazy"
+            aria-hidden="true"
+          /><img
+            src="art/lake.webp"
+            alt="Озеро у подножия гор"
+            loading="lazy"
+            aria-hidden="true"
+          />
+        </div>
+        <svg
+          aria-hidden="true"
+          class="mark"
+          viewBox="0 0 84 84"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+        >
+          <path d="M2 23V2h21m38 0h21v21m0 38v21H61m-38 0H2V61" />
+        </svg>
+        <div class="tag">
+          <div class="label">
+            <svg
+              aria-hidden="true"
+              width="26"
+              height="22"
+              viewBox="0 0 26 22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="1" y="3" width="24" height="16" rx="4" />
+              <circle cx="13" cy="11" r="4.5" /></svg
+            >Прототип для iOS · HeyCyan
+          </div>
+          <h1>Твой взгляд.<br />Твой кадр.</h1>
+          <a class="cta" href="#features"
+            >Как это работает
+            <svg
+              aria-hidden="true"
+              width="21"
+              height="21"
+              viewBox="0 0 22 22"
+              stroke="currentColor"
+              stroke-width="2"
+              fill="none"
+            >
+              <path d="M11 1v19m-8-8 8 8 8-8" /></svg
+          ></a>
+        </div>
+        <button class="shot" aria-label="Следующий кадр">
+          <span>01　/　03</span><b aria-hidden="true"></b></button
+        ><span class="sr" role="status"></span>
+      </div>
+      <section id="features">
+        <div class="phone">
+          <svg
+            aria-hidden="true"
+            width="58"
+            viewBox="0 0 84 38"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="6"
+          >
+            <circle cx="22" cy="19" r="15" />
+            <circle cx="62" cy="19" r="15" />
+            <path d="M37 19h10M0 19h7m70 0h7" /></svg
+          ><img
+            src="art/app.webp"
+            alt="Поиск очков в приложении LigLens"
+            loading="lazy"
+            width="1206"
+            height="2622"
+          />
+        </div>
+        <div>
+          <div class="label">LigLens　 /　 iPhone</div>
+          <h2>Очки на связи.</h2>
+          <div class="item">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#151714"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 5l14 12-7 5V2l7 5-14 12" />
+            </svg>
+            <div>
+              <h3>Поиск по Bluetooth</h3>
+              <p>Открой LigLens рядом с очками и выбери своё устройство.</p>
+            </div>
+          </div>
+          <div class="item">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#151714"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M2 6h18v12H2zM23 10v4M5 9v6m3-6v6m3-6v6" />
+            </svg>
+            <div>
+              <h3>Заряд очков</h3>
+              <p>Узнай перед прогулкой, пора ли заряжать очки.</p>
+            </div>
+          </div>
+          <div class="item">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#151714"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M2 6h5l2-3h6l2 3h5v15H2z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"
+              />
+            </svg>
+            <div>
+              <h3>Снимки</h3>
+              <p>
+                Для фотографий в приложении есть отдельная галерея. Импорт по
+                Wi-Fi пока проходит тестирование.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <article id="development">
+        <h2>Что уже<br />работает?</h2>
+        <div>
+          <p>
+            Прототип запускается на iPhone. На Mac уже удалось получить данные о
+            заряде очков и сделать снимок по команде.
+          </p>
+          <p>
+            Следующий шаг — проверить весь путь на iPhone, от нажатия на затвор
+            до появления кадра в галерее.
+          </p>
+        </div>
+      </article>
+      <div id="download">
+        <div>
+          <div class="label">LigLens　 /　 0.2</div>
+          <h2>Попробуй<br />без очков.</h2>
+        </div>
+        <div>
+          <h3>Демо в браузере</h3>
+          <p>
+            Подключи виртуальные очки и сделай пробный кадр. Bluetooth и камера
+            не понадобятся.
+          </p>
+          <div class="choices">
+            <a class="cta" href="downloads/LigLens-demo.html">Открыть демо ↗</a
+            ><a class="save" download href="downloads/LigLens-demo.html"
+              >Скачать демо ↓</a
+            >
+          </div>
+          <h3>Для разработчиков</h3>
+          <p>
+            Сборка для симулятора iOS 17 и новее в Xcode на Mac. Распакуй ZIP и
+            перетащи LigLens.app в открытый симулятор. На iPhone этот файл
+            установить нельзя.
+          </p>
+          <a class="save" download href="downloads/LigLens-0.2-Simulator.zip"
+            >Скачать для симулятора ↓</a
+          >
+          <small>ZIP · 486 КБ · Публичной версии для iPhone пока нет</small>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="logo">
+        <svg
+          aria-hidden="true"
+          width="58"
+          viewBox="0 0 84 38"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="6"
+        >
+          <circle cx="22" cy="19" r="15" />
+          <circle cx="62" cy="19" r="15" />
+          <path d="M37 19h10M0 19h7m70 0h7" /></svg
+        >LigLens
+      </div>
+      <a href="#top">Наверх ↑</a>
+    </footer>
+  </body>
+</html>

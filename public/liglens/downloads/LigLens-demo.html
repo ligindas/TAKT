@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none'"
+    />
+    <title>LigLens · Демо</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #e6e8ed;
+        color: #151523;
+        font:
+          17px/1.38 system-ui,
+          sans-serif;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+      }
+      main {
+        padding: 24px;
+        width: min(100%, 475px);
+        background: #f3f4fa;
+        border-radius: 34px;
+      }
+      h1 {
+        margin: 0;
+        letter-spacing: -0.06em;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      header span {
+        font-size: 13px;
+        background: #dce1ec;
+        padding: 6px 12px;
+        border-radius: 18px;
+      }
+      article {
+        background: #191932;
+        border-radius: 26px;
+        padding: 24px;
+        margin: 17px 0;
+        color: #fff;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 0;
+      }
+      svg {
+        display: block;
+        margin: 43px auto;
+        width: 84%;
+        color: #c0ff49;
+      }
+      button {
+        background: white;
+        padding: 15px 20px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        border-radius: 19px;
+        width: 100%;
+        margin-top: 12px;
+        color: inherit;
+      }
+      article button {
+        color: #171727;
+      }
+      button:hover {
+        background: #c0ff49;
+      }
+      #info {
+        font-size: 15px;
+        color: #c0ff49;
+      }
+      p {
+        color: #56576b;
+        font-size: 15px;
+      }
+      #charge {
+        float: right;
+      }
+      #frame {
+        height: 156px;
+        background:
+          linear-gradient(24deg, #213844 10%, transparent 40%),
+          linear-gradient(
+            150deg,
+            transparent 45%,
+            #485878 45% 55%,
+            #2b3750 55%
+          ),
+          radial-gradient(circle at 30% 38%, #fff5b3 8%, transparent 8.5%),
+          linear-gradient(#647bc4, #ffad78 64%);
+        border-radius: 18px;
+        margin-top: 18px;
+      }
+      #reset {
+        font-size: 14px;
+        background: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>LigLens</h1>
+        <span>Демо</span>
+      </header>
+      <p>
+        Попробуйте подключение и съёмку на виртуальных очках. Демо не обращается
+        к Bluetooth и камере.
+      </p>
+      <article>
+        <h2>HeyCyan <span id="charge"></span></h2>
+        <svg
+          viewBox="0 0 84 38"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+        >
+          <circle cx="22" cy="19" r="15" />
+          <circle cx="62" cy="19" r="15" />
+          <path d="M37 19h10M0 19h7m70 0h7" />
+        </svg>
+        <div role="status" id="info">Нет подключения</div>
+        <button id="action">Найти очки</button>
+      </article>
+      <h2>Галерея</h2>
+      <p id="caption">Пока пусто</p>
+      <div id="frame" hidden></div>
+      <button id="reset">Начать заново</button>
+    </main>
+    <script>
+      const $ = (s) => document.querySelector(s);
+      let stage = 0;
+      function show() {
+        $("#charge").textContent = stage >= 2 ? "86%" : "";
+        $("#info").textContent = [
+          "Нет подключения",
+          "Найдены демоочки",
+          "Подключено",
+          "Кадр в демогалерее",
+        ][stage];
+        $("#action").textContent = [
+          "Найти очки",
+          "Подключить",
+          "Сделать кадр",
+          "Отключить",
+        ][stage];
+        $("#caption").textContent =
+          stage === 3 ? "Демонстрационный кадр · Иллюстрация" : "Пока пусто";
+        $("#frame").hidden = stage !== 3;
+      }
+      $("#action").onclick = () => {
+        stage = (stage + 1) % 4;
+        show();
+      };
+      $("#reset").onclick = () => {
+        stage = 0;
+        show();
+      };
+    </script>
+  </body>
+</html>

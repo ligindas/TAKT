@@ -1,0 +1,268 @@
+@font-face {
+  font-family: T;
+  src: url(inter.ttf);
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --wine: #5d110d;
+  --milk: #ffefcd;
+  scroll-behavior: smooth;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  background: var(--milk);
+  color: var(--wine);
+  margin: 0;
+  font:
+    560 clamp(18px, 1.56vw, 30px)/1.4 T,
+    sans-serif;
+}
+h1,
+h2,
+h3,
+p,
+dd,
+dl {
+  margin: 0;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  transition:
+    opacity 0.2s,
+    transform 0.25s;
+  cursor: pointer;
+}
+a:hover {
+  opacity: 0.82;
+}
+.hero {
+  background:
+    linear-gradient(180deg, #2c0505b5, transparent 24%),
+    url(morning.webp) center/cover;
+  color: var(--milk);
+  min-height: max(56vw, 100svh);
+  display: grid;
+  align-items: center;
+  padding: 9vw 5vw 5vw;
+  position: relative;
+}
+header,
+footer,
+nav,
+.buttons {
+  display: flex;
+  align-items: center;
+}
+header {
+  position: absolute;
+  top: 3vw;
+  left: 5vw;
+  right: 5vw;
+  justify-content: space-between;
+}
+img {
+  display: block;
+  width: clamp(42px, 5vw, 110px);
+}
+nav {
+  gap: 4vw;
+  text-shadow: 0 2px 12px #37101590;
+}
+h1,
+h2 {
+  font-family: Georgia, serif;
+  letter-spacing: -0.075em;
+  line-height: 0.83;
+}
+h1 {
+  font-size: 15vw;
+  font-weight: bold;
+  -webkit-text-stroke: 0.025em;
+  transform: rotate(-4deg);
+  width: fit-content;
+}
+.button,
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85em;
+  border: 0;
+  border-radius: 4em;
+  padding: 0.8em 1.3em;
+  background: var(--milk);
+  color: #42110b;
+  font: inherit;
+  font-weight: 650;
+}
+.button {
+  margin-top: 5vw;
+}
+.button span {
+  font-size: 1.45em;
+  line-height: 0.8;
+}
+.button:hover {
+  transform: rotate(-3deg);
+  opacity: 1;
+}
+section {
+  padding: 9vw 6%;
+  display: grid;
+  grid-template-columns: 45% 50%;
+  gap: 5%;
+  align-items: start;
+}
+.eyebrow {
+  font-size: 0.77em;
+  letter-spacing: 0.05em;
+  margin-bottom: 3vw;
+}
+h2 {
+  font-size: 8.3vw;
+  line-height: 0.9;
+}
+h3 {
+  font-size: 3.3vw;
+  letter-spacing: -0.045em;
+}
+.buttons {
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+button {
+  color: var(--wine);
+  background: #f5dcb3;
+  font-size: 0.86em;
+}
+button[aria-pressed="true"] {
+  color: var(--milk);
+  background: var(--wine);
+}
+dl:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.4em;
+  margin-top: 2.5em;
+  font-size: 1.24em;
+}
+small {
+  display: block;
+  font-size: 0.68em;
+  opacity: 0.82;
+  font-weight: 500;
+  line-height: 1.45;
+}
+#story,
+footer {
+  background: var(--wine);
+  color: var(--milk);
+}
+#story,
+#visit {
+  align-items: center;
+}
+.detail {
+  width: 93%;
+  aspect-ratio: 1;
+  border-radius: 50% 50% 6px 6px;
+  background: url(morning.webp) 94% 46%/210% auto;
+}
+section p:not(.eyebrow) {
+  max-width: 22em;
+  margin: 1.3em 0;
+  line-height: 1.5;
+}
+footer {
+  padding: 3vw 5%;
+  gap: 1em;
+}
+footer a {
+  margin-left: auto;
+}
+@media (max-width: 740px) {
+  .hero {
+    min-height: 780px;
+    min-height: max(690px, 100svh);
+    padding: 0 6vw;
+    background-position: 65% center;
+    background-image:
+      linear-gradient(#2c050560, transparent 28%, #37090422 42%, #440805ed 92%),
+      url(morning.webp);
+    align-items: end;
+  }
+  header {
+    top: 26px;
+  }
+  header img {
+    width: 35px;
+  }
+  nav {
+    font-size: 15px;
+    gap: 4vw;
+  }
+  .name {
+    padding-bottom: 12vw;
+  }
+  h1 {
+    font-size: 29vw;
+  }
+  .button {
+    margin-top: 10vw;
+    font-size: 16px;
+  }
+  section {
+    display: block;
+    padding: 70px 6vw;
+  }
+  .eyebrow {
+    margin-bottom: 26px;
+  }
+  h2 {
+    font-size: 16vw;
+    margin-bottom: 39px;
+  }
+  h3 {
+    font-size: 30px;
+  }
+  button {
+    font-size: 14px;
+    padding: 0.85em 1em;
+  }
+  dl:not([hidden]) {
+    font-size: 20px;
+    margin-top: 30px;
+  }
+  .detail {
+    width: 100%;
+    margin-bottom: 45px;
+  }
+  footer {
+    padding: 30px 6%;
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+@media (min-width: 741px) {
+  h1 {
+    font-size: 13.6vw;
+  }
+  .hero {
+    background-image:
+      linear-gradient(180deg, #250100aa, transparent 23%),
+      linear-gradient(90deg, transparent 24%, #3b0000a6 38%, transparent 55%),
+      url(morning.webp);
+    background-position: 0 50%;
+  }
+}

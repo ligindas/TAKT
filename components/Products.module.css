@@ -1,0 +1,40 @@
+.tabs {
+  display: flex;
+  gap: clamp(20px, 3vw, 80px);
+  margin-bottom: clamp(20px, 2.4vw, 48px);
+}
+.tabs button {
+  position: relative;
+  min-height: 44px;
+  color: #aaa9ac;
+  font-weight: 510;
+  font-size: clamp(18px, 1.8vw, 48px);
+}
+.tabs button[aria-pressed="true"] {
+  color: white;
+}
+.tabs button[aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+}
+.tabs button:hover {
+  color: var(--accent);
+}
+@media (max-width: 740px) {
+  .tabs {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 740px) {
+  .tabs {
+    gap: 8px;
+  }
+  .tabs button {
+    font-size: clamp(14px, 4.15vw, 19px);
+  }
+}
