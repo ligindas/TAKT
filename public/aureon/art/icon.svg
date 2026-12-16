@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 854 854" role="img" aria-label="Aureon">
+  <rect width="854" height="854" rx="193" fill="#3049e4"/>
+  <g transform="translate(525 456)">
+    <circle r="325" fill="#25252e"/>
+    <g fill="none" stroke="#585764" stroke-width="6">
+      <circle r="158"/><circle r="174"/><circle r="190"/><circle r="206"/>
+      <circle r="222"/><circle r="238"/><circle r="254"/><circle r="270"/>
+      <circle r="286"/><circle r="302"/>
+    </g>
+    <circle r="111" fill="#ff7853"/>
+    <circle r="15" fill="#201b1e"/>
+  </g>
+  <circle cx="175" cy="194" r="36" fill="#f6ea65"/>
+  <path d="M175 194l250 215" fill="none" stroke="#f6ea65" stroke-width="18" stroke-linecap="round"/>
+</svg>

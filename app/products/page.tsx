@@ -4,7 +4,7 @@ import { Arrow } from "../../components/Symbols";
 export const metadata = {
   title: "Продукты",
   description:
-    "Откройте демочат Cipher, послушайте LigMusic, попробуйте LigLens и скачайте DropSSH.",
+    "Откройте демочат Cipher, послушайте Aureon, попробуйте Aether и скачайте DropSSH.",
 };
 const items = [
   "Скачайте нативную офлайн-сборку для Mac или откройте демо в браузере. Сообщения видны только на вашем устройстве.",
@@ -28,7 +28,9 @@ export default function ProductsIndex() {
           >
             <img
               src={
-                p.slug === "dropssh" ? p.image : "/" + p.slug + "/art/hero.webp"
+                p.slug === "dropssh" || p.slug === "aureon"
+                  ? p.image
+                  : "/" + p.slug + "/art/hero.webp"
               }
               alt=""
             />

@@ -31,15 +31,15 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: "ligmusic",
-    name: "LigMusic",
+    slug: "aureon",
+    name: "Aureon",
     theme: "music",
-    image: "/art/music.webp",
+    image: "/aureon/art/icon.svg",
     summary: "Музыка с компьютера и из сети в одном плеере.",
     details: [
       [
         "Одна медиатека",
-        "Мы хотели, чтобы после трека из своей коллекции можно было включить музыку из сети в том же окне. В LigMusic локальные файлы и поиск по Audius живут рядом.",
+        "Мы хотели, чтобы после трека из своей коллекции можно было включить музыку из сети в том же окне. В Aureon локальные файлы и поиск по Audius живут рядом.",
       ],
       [
         "Свой порядок",
@@ -48,8 +48,8 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: "liglens",
-    name: "LigLens",
+    slug: "aether",
+    name: "Aether",
     theme: "lens",
     image: "/art/lens.webp",
     summary:

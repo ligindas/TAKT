@@ -252,9 +252,14 @@ h2 {
   content: "";
   position: absolute;
   inset: -16%;
-  background: url(/art/music.webp) center/cover;
-  filter: blur(55px) saturate(1.5);
-  opacity: 0.48;
+  background: radial-gradient(
+    ellipse at 63% 28%,
+    #ffdf9a 0,
+    #ff8761 34%,
+    #c54023 65%,
+    transparent 85%
+  );
+  opacity: 0.95;
   z-index: -1;
 }
 .stage img {
@@ -950,15 +955,24 @@ header nav a[aria-current="page"] {
     transform: scale(1.035);
   }
 }
-.ligmusic .still {
-  background: #f6eed9;
+.aureon .still {
+  background: radial-gradient(
+    ellipse at 60% 22%,
+    #ffdf9a,
+    #ff8761 45%,
+    #a93015
+  );
 }
-.ligmusic .still img {
+.aureon .still img,
+.music .stage img {
   object-fit: contain;
-  inset: 6%;
-  width: 88%;
-  height: 88%;
-  rotate: -5deg;
+  position: static;
+  width: 42%;
+  height: auto;
+  border-radius: 22.6%;
+  box-shadow:
+    0 2vw 4vw #32132266,
+    0 0 0 1px #ffffff22;
 }
 .spread p + p,
 .step p + p {

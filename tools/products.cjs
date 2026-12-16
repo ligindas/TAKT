@@ -34,7 +34,7 @@ const base = process.env.URL || "http://127.0.0.1:4189/";
       page.on("response", (r) => {
         if (r.status() >= 400) errors.push([r.status(), r.url()]);
       });
-      for (const slug of ["cipher", "ligmusic", "liglens"]) {
+      for (const slug of ["cipher", "aureon", "aether"]) {
         const root = base + slug + "/";
         const result = await page.goto(root);
         assert.equal(result.status(), 200);
@@ -92,7 +92,7 @@ const base = process.env.URL || "http://127.0.0.1:4189/";
             "true",
           );
         }
-        if (slug === "liglens") {
+        if (slug === "aether") {
           for (const i of [1, 2, 0]) {
             await page.click(".shot");
             await page.waitForFunction(
@@ -105,7 +105,7 @@ const base = process.env.URL || "http://127.0.0.1:4189/";
           }
           await page.click(".hero .cta");
         }
-        if (slug === "ligmusic") {
+        if (slug === "aureon") {
           assert.equal(
             await page.locator("audio").evaluate((a) => a.paused),
             true,

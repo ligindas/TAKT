@@ -73,7 +73,7 @@ const base = process.env.URL || "http://127.0.0.1:4189/";
     }
     const p = await b.newPage();
     p.setDefaultTimeout(40000);
-    for (const slug of ["cipher", "ligmusic", "liglens"]) {
+    for (const slug of ["cipher", "aureon", "aether"]) {
       await p.goto(base + slug + "/");
       await p.click('header a[href="#download"]');
       const links = await p.locator("a[download]").all();
@@ -98,7 +98,7 @@ const base = process.env.URL || "http://127.0.0.1:4189/";
         await p.click("#restart");
         assert.equal(await p.locator(".entry").count(), 3);
       }
-      if (slug === "liglens") {
+      if (slug === "aether") {
         await p.click(".choices .cta");
         for (let i = 0; i < 3; i++) await p.click("#action");
         assert(await p.locator("#frame").isVisible());

@@ -45,7 +45,7 @@ const engine = process.argv[2] || "chrome";
         await check();
       }
       assert.equal(await p.locator(".product h3").innerText(), "Cipher");
-      for (const slug of ["cipher", "ligmusic", "liglens", "dropssh"]) {
+      for (const slug of ["cipher", "aureon", "aether", "dropssh"]) {
         assert.equal(
           await p.locator(".productLink").getAttribute("href"),
           "/" + slug + "/",
@@ -53,8 +53,12 @@ const engine = process.argv[2] || "chrome";
         await p.locator(".stage img").evaluate((i) => i.decode());
         await p.click(".arrows button:last-child");
       }
-      await p.getByRole("button", { name: "LigMusic" }).click();
-      assert.equal(await p.locator(".product h3").innerText(), "LigMusic");
+      await p.getByRole("button", { name: "Aureon" }).click();
+      assert.equal(await p.locator(".product h3").innerText(), "Aureon");
+      assert.equal(
+        await p.locator(".stage img").getAttribute("src"),
+        "/aureon/art/icon.svg",
+      );
       for (const el of await p.locator("summary").all()) {
         await el.click();
         const href = await p
@@ -66,8 +70,8 @@ const engine = process.argv[2] || "chrome";
       assert.equal(new URL(p.url()).hash, "#top");
       for (const slug of [
         "cipher",
-        "ligmusic",
-        "liglens",
+        "aureon",
+        "aether",
         "gruzopotok",
         "shum-zyoren",
       ]) {

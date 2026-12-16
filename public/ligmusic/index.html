@@ -1,120 +1,12 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>LigMusic — слушай в своём ритме</title>
-    <meta
-      name="description"
-      content="Локальная музыка и треки с Audius в одном плеере. Послушай три демотрека LigMusic."
-    />
-    <meta name="theme-color" content="#f6eed9" />
-    <meta property="og:title" content="LigMusic — слушай в своём ритме" />
-    <meta
-      property="og:description"
-      content="Локальная музыка и треки с Audius в одном плеере. Послушай три демотрека LigMusic."
-    />
-    <link rel="icon" href="art/icon.svg" />
-    <link rel="preload" href="art/hero.webp" as="image" />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="app.js"></script>
-  </head>
-  <body id="top">
-    <main>
-      <div class="hero">
-        <header>
-          <div class="logo"><span class="disc"></span> Стерео</div>
-          <nav aria-label="О плеере">
-            <a href="#player">Плеер ↓</a><a href="#tracks">Треклист ↓</a>
-          </nav>
-          <a class="get" href="#download">Скачать для Mac ↓</a>
-        </header>
-        <h1>LigMusic</h1>
-        <img
-          class="art"
-          alt="Винил в конверте с портретом в наушниках"
-          width="1536"
-          height="1024"
-          fetchpriority="high"
-          src="art/hero.webp"
-        />
-        <div class="info">
-          <h2>Слушай<br />в своём ритме.</h2>
-          <p>Музыка с компьютера и треки с Audius в одном плеере.</p>
-          <button class="play">
-            <span class="tri"></span
-            ><span class="action">Слушать фрагмент</span>
-          </button>
-          <div class="player">
-            <span class="now" aria-live="polite">Фиолетовый шум</span
-            ><span class="clock">0:00 / 0:40</span>
-            <button class="next" aria-label="Следующий трек">
-              <svg
-                aria-hidden="true"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M3 4v16l13-8zM17 4h3v16h-3z" />
-              </svg>
-            </button>
-          </div>
-          <span role="status"></span
-          ><audio preload="none" src="art/violet.wav"></audio>
-        </div>
-      </div>
-      <section id="player">
-        <img
-          loading="lazy"
-          src="art/app.webp"
-          width="1440"
-          height="930"
-          alt="Коллекция и очередь воспроизведения в LigMusic"
-        />
-        <div>
-          <div class="mono">Сторона А　 /　 Плеер</div>
-          <h2>Одна<br />очередь.</h2>
-          <p>
-            Поставь следом за любимым треком из своей коллекции новую находку с
-            Audius. А если захочешь вернуться к ней завтра, добавь в избранное.
-          </p>
-        </div>
-      </section>
-      <article id="tracks">
-        <h2>На пробу<span style="color: var(--orange)">.</span></h2>
-        <button class="track" data-song="violet" aria-pressed="false">
-          <span class="no">01</span><span class="title">Фиолетовый шум</span
-          ><span class="time">00:40</span><span class="tri"></span></button
-        ><button class="track" data-song="neon" aria-pressed="false">
-          <span class="no">02</span><span class="title">Неоновый город</span
-          ><span class="time">00:31</span><span class="tri"></span></button
-        ><button class="track" data-song="rain" aria-pressed="false">
-          <span class="no">03</span><span class="title">Дождь на плёнке</span
-          ><span class="time">00:48</span><span class="tri"></span>
-        </button>
-      </article>
-      <div id="download">
-        <div class="mono">Сторона Б　 /　 Версия 0.2.0</div>
-        <h2>Твоя музыка.<br />Твой Mac.</h2>
-        <p>
-          Собери очередь из файлов на компьютере и музыки с Audius. Начать можно
-          с пяти треков, которые уже есть в плеере.
-        </p>
-        <a class="play getMac" href="downloads/LigMusic-0.2.0-Mac.zip" download
-          >Скачать для Mac ↓</a
-        >
-        <p class="compat">
-          macOS 14 и новее · Intel и Apple Silicon · ZIP, 8,8 МБ
-        </p>
-        <p class="compat">
-          Тестовая сборка без подписи Developer ID и нотариализации Apple. macOS
-          может заблокировать запуск.
-        </p>
-      </div>
-    </main>
-    <footer>
-      <span class="word">LigMusic</span><a href="#top">В начало ↑</a>
-    </footer>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <title>Aureon</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="/aureon/">
+  <script>location.replace("/aureon/" + location.search + location.hash)</script>
+  <meta http-equiv="refresh" content="0;url=/aureon/">
+</head>
+<body><a href="/aureon/">Aureon</a></body>
 </html>

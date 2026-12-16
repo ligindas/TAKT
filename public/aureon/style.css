@@ -130,37 +130,28 @@ header {
 .disc {
   width: 42px;
   height: 42px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    #111 5%,
-    var(--orange) 6% 27%,
-    #111 28% 42%,
-    #eee 43% 45%,
-    #111 46% 55%,
-    #eee 56% 58%,
-    #111 59%
-  );
+  background: url(art/icon.svg) center/contain no-repeat;
 }
 nav {
   display: flex;
   gap: 3.3vw;
 }
 h1 {
+  width: max-content;
   font-weight: 900;
   color: var(--blue);
-  font-size: 21.6vw;
+  font-size: 24.55vw;
   line-height: 0.96;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.012em;
   margin-left: -0.055em;
-  transform: scaleX(1.02);
+  transform: scaleX(1.055);
   transform-origin: left;
 }
 .art {
   width: 53%;
   height: auto;
   position: absolute;
-  top: calc(clamp(68px, 5.55vw, 110px) + 13vw);
+  top: calc(clamp(68px, 5.55vw, 110px) + 15.3vw);
   right: 3.3%;
   transform: rotate(-4deg);
   filter: drop-shadow(3px 14px 11px #47251025);
@@ -173,7 +164,7 @@ h1 {
 h2 {
   font-size: 4.5vw;
   line-height: 0.96;
-  letter-spacing: -0.051em;
+  letter-spacing: -0.031em;
   font-weight: 840;
 }
 p {
@@ -365,7 +356,7 @@ footer {
     gap: 7px;
   }
   h1 {
-    font-size: 21.2vw;
+    font-size: 24.55vw;
     margin-top: 6px;
   }
   .art {
