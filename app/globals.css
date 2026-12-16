@@ -795,25 +795,6 @@ header .telegram {
     flex-wrap: wrap;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-  ::view-transition-old(root) {
-    animation: fade 0.25s ease reverse;
-  }
-  ::view-transition-new(root) {
-    animation: fade 0.32s var(--ease-out);
-  }
-  @keyframes fade {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-}
 header nav a[aria-current="page"] {
   color: var(--accent);
 }
