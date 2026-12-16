@@ -47,7 +47,6 @@ export default function Services() {
         <div>
           {services.map(([title, text], i) => (
             <div className="step" key={title} id={"task-" + i}>
-              <span className="micro">0{i + 1}</span>
               <div>
                 <h3>{title}</h3>
                 <p>{text}</p>

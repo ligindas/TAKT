@@ -21,20 +21,19 @@ export default function Works() {
         }
         lead="Два разных сценария. В одном человек выбирает кофе, в другом — компанию для следующего звонка."
       />
-      {projects.map((p, i) => (
+      {projects.map((p) => (
         <div className={"feature work-" + p.theme} key={p.slug}>
           <a className="poster" href={p.site} aria-label={p.name}>
             <img src={p.image} alt={p.summary} />
-            {i === 1 && <img src={p.cover} alt="" />}
           </a>
           <div>
             <h2>{p.name}</h2>
             <div>
-              <span className="micro">{p.summary}</span>
               <p>{p.details[0][1]}</p>
               <div className="workActions">
                 <a className="more" href={p.site}>
-                  Открыть сайт <Arrow />
+                  {p.slug === "gruzopotok" ? "Открыть демо" : "Открыть сайт"}{" "}
+                  <Arrow />
                 </a>
                 <Link className="more" href={"/" + p.slug + "/"}>
                   О проекте <Arrow />

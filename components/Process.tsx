@@ -81,7 +81,6 @@ export function Process({ steps }: { steps: string[][] }) {
           }
         >
           <div>
-            <span>0{index + 1}</span>
             <svg
               aria-hidden="true"
               viewBox="0 0 140 120"

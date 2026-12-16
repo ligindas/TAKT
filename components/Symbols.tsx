@@ -12,16 +12,9 @@ export function Arrow({ direction = "up" }: { direction?: string }) {
     </svg>
   );
 }
-export function Label({
-  n,
-  children,
-}: {
-  n: string;
-  children: React.ReactNode;
-}) {
+export function Label({ children }: { children: React.ReactNode }) {
   return (
     <div className="head">
-      <b aria-hidden="true">{n}</b>
       <h2>{children}</h2>
     </div>
   );

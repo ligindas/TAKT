@@ -223,6 +223,7 @@ export function mount(canvas: HTMLCanvasElement) {
   let sampleStart = 0,
     samples = 0,
     resolution = 1,
+    still = false,
     stopped = false;
   let tall: boolean | undefined,
     visible = false,
@@ -258,36 +259,51 @@ export function mount(canvas: HTMLCanvasElement) {
         Math.min(window.devicePixelRatio, portrait ? 1.8 : 1.5, 2200 / width),
     );
     renderer.setSize(width, height, false);
+    previous = 0;
   };
   const frame = (now: number) => {
     raf = requestAnimationFrame(frame);
     const dt = now - previous;
-    if (dt < (pointer.distanceTo(target) > 0.006 ? 14 : 32)) return;
+    const progress = Math.min(
+      1,
+      Math.max(0, window.scrollY / hero.clientHeight),
+    );
+    const moving =
+      pointer.distanceTo(target) > 0.006 || Math.abs(progress - scroll) > 0.001;
+    if (still && previous && !moving) return;
+    if (dt < (moving ? 14 : 32)) return;
     previous = now;
     // Measure rendered frames only while the scene is visible. Reduce fill
-    // cost first, and retire WebGL only after a second slow sample.
+    // cost first, then render only when scrolling or using the pointer.
     if (!sampleStart) sampleStart = now;
     if (now - sampleStart >= 2200) {
       const fps = (samples * 1000) / (now - sampleStart);
       samples = sampleStart = 0;
       if (fps < 19) {
-        if (resolution < 1) return dispose();
-        resolution = 0.72;
-        resize();
+        if (resolution < 1) still = true;
+        else {
+          resolution = 0.72;
+          resize();
+        }
       }
     }
     samples++;
     pointer.lerp(target, 1 - Math.exp(-dt * 0.008));
-    scroll +=
-      (Math.min(1, Math.max(0, window.scrollY / hero.clientHeight)) - scroll) *
-      0.16;
+    scroll += (progress - scroll) * (1 - Math.exp(-dt * 0.022));
+    // The logotype recedes as the chrome signature passes the camera.
+    const turn = scroll * scroll * (3 - 2 * scroll);
+    word.scale.setScalar(1 - 0.42 * turn);
+    word.position.y = turn * 145;
+    white.color.setScalar(Math.max(0, 0.94 - scroll * 1.6));
+    word.visible = scroll < 0.59;
+    metal.scale.setScalar(1 + turn * 1.32);
     material.uniforms.time.value = now / 1000;
     metal.rotation.set(
-      pointer.y * 0.105 + scroll * 0.24 + 0.015 * Math.cos(now / 1600),
-      pointer.x * 0.15 + 0.012 * Math.sin(now / 2200),
-      -0.018 * pointer.x - scroll * 0.065,
+      pointer.y * 0.105 + turn * 0.64 + 0.015 * Math.cos(now / 1600),
+      pointer.x * 0.15 + turn * 1.12 + 0.012 * Math.sin(now / 2200),
+      -0.018 * pointer.x - turn * 0.56,
     );
-    metal.position.y = scroll * 110;
+    metal.position.y = turn * 160;
     renderer.render(scene, camera);
     holder.classList.add("live");
   };

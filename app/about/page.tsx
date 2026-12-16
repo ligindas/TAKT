@@ -1,5 +1,4 @@
 import { Process } from "../../components/Process";
-import { School } from "../../components/School";
 import { Inside, Intro } from "../../components/Inside";
 import Link from "next/link";
 import { Arrow } from "../../components/Symbols";
@@ -73,7 +72,6 @@ export default function About() {
           </Link>
         </div>
       </div>
-      <School />
     </Inside>
   );
 }

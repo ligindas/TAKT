@@ -21,6 +21,10 @@ export function Products() {
   return (
     <>
       <div className={styles.tabs} role="group" aria-label="Выберите продукт">
+        <span
+          aria-hidden="true"
+          style={{ transform: `translateX(${index * 100}%)` }}
+        />
         {products.map((p, i) => (
           <button
             type="button"
@@ -35,7 +39,7 @@ export function Products() {
       <div className={"product " + item.theme}>
         <div className="productInfo">
           <div aria-live="polite">
-            <h3>{item.name}</h3>
+            <h3 key={item.slug}>{item.name}</h3>
             <p>{item.summary}</p>
           </div>
           <a className="productLink" href={href}>
@@ -55,7 +59,6 @@ export function Products() {
           </div>
         </div>
         <a
-          key={item.slug}
           className="appear"
           href={href}
           aria-label={"Открыть " + item.name}
@@ -69,7 +72,7 @@ export function Products() {
             touch.current = null;
           }}
         >
-          <Stage item={item} />
+          <Stage item={item} key={item.slug} />
         </a>
       </div>
     </>

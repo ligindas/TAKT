@@ -23,7 +23,6 @@ const base = process.env.URL || "http://127.0.0.1:4189/";
         "",
         "about",
         "products",
-        "itstart",
         "works",
         "freight",
         "coffee",
@@ -33,6 +32,7 @@ const base = process.env.URL || "http://127.0.0.1:4189/";
       ]) {
         const r = await page.goto(base + (slug ? slug + "/" : ""));
         assert.equal(r.status(), 200);
+        await page.waitForLoadState("networkidle");
         await page.evaluate(async () => {
           await document.fonts.ready;
           await Promise.all(
@@ -94,12 +94,6 @@ const base = process.env.URL || "http://127.0.0.1:4189/";
               "Прототип",
             );
           }
-          await page.click("a.school");
-          await page.waitForURL(base + "itstart/");
-        }
-        if (slug === "itstart") {
-          await page.click("summary");
-          assert(await page.locator("details pre").isVisible());
         }
         if (slug === "works")
           assert.deepEqual(
@@ -109,8 +103,19 @@ const base = process.env.URL || "http://127.0.0.1:4189/";
             ["/coffee/", "/freight/"],
           );
         if (slug === "freight") {
-          await page.click('[href="#pipeline"]');
-          await page.waitForURL("**/#pipeline");
+          await page.locator(".prospect-company button").first().click();
+          await page.waitForSelector('[role="dialog"]');
+          await page.keyboard.press("Escape");
+          await page
+            .locator(width < 740 ? ".dock button" : "a[href='#crm']")
+            .filter({ hasText: width < 740 ? "CRM" : "" })
+            .first()
+            .click();
+          await page.waitForURL("**/#crm");
+          await page
+            .getByText("Открытые сделки", { exact: true })
+            .first()
+            .waitFor();
         }
         if (slug === "coffee") {
           for (let id of ["other", "bake", "coffee"]) {

@@ -1,3 +1,4 @@
+import { Motion } from "../../components/Motion";
 import Link from "next/link";
 import { Header } from "../../components/Header";
 import { projects } from "../../data/projects";
@@ -31,6 +32,7 @@ export default async function Detail(props: Props) {
   const next = entries[(entries.indexOf(entry) + 1) % entries.length];
   return (
     <>
+      <Motion />
       <Header active="works" />
       <main id="top" className={"story " + entry.theme + "Page"}>
         <div className="storyNav">
@@ -44,8 +46,17 @@ export default async function Detail(props: Props) {
             <h1>{entry.name}</h1>
             <p>{entry.summary}</p>
             <a className="more" href={entry.site}>
-              Открыть сайт <Arrow />
+              {entry.slug === "gruzopotok" ? "Открыть демо" : "Открыть сайт"}{" "}
+              <Arrow />
             </a>
+            {entry.slug === "gruzopotok" && (
+              <a
+                className="more sourceLink"
+                href="https://github.com/DrMogger/SearchForCDEK"
+              >
+                GitHub <Arrow />
+              </a>
+            )}
           </div>
           <img className="screen" alt={entry.name} src={entry.image} />
         </div>

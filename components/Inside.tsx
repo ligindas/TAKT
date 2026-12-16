@@ -1,3 +1,4 @@
+import { Motion } from "./Motion";
 import type { ReactNode } from "react";
 import { Header } from "./Header";
 import { Contact, Footer } from "./Contact";
@@ -5,12 +6,12 @@ import { profile } from "../data/profile";
 export function Inside({ id, children }: { id: string; children: ReactNode }) {
   return (
     <>
+      <Motion />
       <Header active={id} />
       <main id="top" className={"inside " + id + "Index"}>
         {children}
       </main>
       <footer className="outro" id="start">
-        <p className="available">Открыты для сотрудничества</p>
         <h2>Начнём с разговора?</h2>
         <p>
           Напишите, для кого вы делаете проект и что хотите изменить. Вместе
@@ -38,9 +39,6 @@ export function Intro({
   return (
     <div className={"intro" + (art ? " sculpture" : "")}>
       <div>
-        <div className="micro">
-          0{number + 1}　 /　 {title ? label : "ТАКТ"}
-        </div>
         <h1>
           {title || label}
           <em>.</em>

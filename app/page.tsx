@@ -1,3 +1,4 @@
+import { Motion } from "../components/Motion";
 import Link from "next/link";
 import { Header } from "../components/Header";
 import { Arrow, Label } from "../components/Symbols";
@@ -10,23 +11,26 @@ import { profile } from "../data/profile";
 export default function Home() {
   return (
     <>
+      <Motion />
       <main>
-        <section className="hero" id="top">
-          <Header />
-          <Hero />
-          <Link className="go available" href="/about/#start">
-            Открыты для сотрудничества <Arrow direction="up red" />
-          </Link>
-        </section>
+        <div className="opening" id="top">
+          <section className="hero">
+            <Header />
+            <Hero />
+            <Link className="go available" href="/about/#start">
+              Открыты для сотрудничества <Arrow direction="up red" />
+            </Link>
+          </section>
+        </div>
         <section id="products">
-          <Label n="01">Наши продукты</Label>
+          <Label>Наши продукты</Label>
           <Products />
           <Link className="more" href="/products/">
             Все продукты <Arrow />
           </Link>
         </section>
         <section id="works">
-          <Label n="02">Избранные работы</Label>
+          <Label>Избранные работы</Label>
           <div className="works">
             {projects.map((work) => (
               <a href={work.site} className="case" key={work.slug}>
@@ -52,7 +56,7 @@ export default function Home() {
           </Link>
         </section>
         <section id="services">
-          <Label n="03">Услуги</Label>
+          <Label>Услуги</Label>
           {services.map(([title, text]) => (
             <details key={title} name="service">
               <summary>
@@ -72,11 +76,10 @@ export default function Home() {
           </Link>
         </section>
         <section id="about">
-          <Label n="04">Команда</Label>
           <div className="about">
             <img loading="lazy" src="/art/macro.webp" alt="" />
             <div>
-              <h3>{profile.intro}</h3>
+              <h2>{profile.intro}</h2>
               {profile.bio.map((t) => (
                 <p key={t}>{t}</p>
               ))}
@@ -88,9 +91,7 @@ export default function Home() {
         </section>
       </main>
       <footer id="contacts">
-        <Label n="05">Контакты</Label>
         <div className="contact">
-          <p>Начнём с разговора?</p>
           <Contact large />
         </div>
         <Footer />
