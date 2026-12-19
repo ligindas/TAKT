@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cipher — A space for two</title>
+    <meta
+      name="description"
+      content="Cipher for macOS. Try typing, replying and reacting in a sample chat. Your messages stay in this tab."
+    />
+    <meta name="theme-color" content="#050b13" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <link rel="canonical" href="https://163.5.229.100/en/cipher/" />
+    <link rel="alternate" hreflang="ru" href="https://163.5.229.100/cipher/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://163.5.229.100/en/cipher/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://163.5.229.100/cipher/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://163.5.229.100/en/cipher/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:site_name" content="Cipher" />
+    <meta
+      property="og:image"
+      content="https://163.5.229.100/cipher/art/resonance.webp"
+    />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="750" />
+    <meta
+      property="og:image:alt"
+      content="Two people and a light between them"
+    />
+    <meta property="og:title" content="Cipher — A space for two" />
+    <meta
+      property="og:description"
+      content="Cipher for macOS. Try typing, replying and reacting in a sample chat. Your messages stay in this tab."
+    />
+    <link rel="icon" href="/cipher/art/app-icon-96.png" />
+    <link
+      rel="preload"
+      href="/cipher/art/flight-wide.webp"
+      as="image"
+      media="(min-width: 761px)"
+    />
+    <link
+      rel="preload"
+      href="/cipher/art/flight-phone.webp"
+      as="image"
+      media="(max-width: 760px)"
+    />
+    <link
+      rel="preload"
+      href="/art/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/cipher/style.css?v=6" />
+    <script defer src="/cipher/app.js"></script>
+    <script type="module" src="/cipher/scene.js?v=6"></script>
+    <meta name="takt-public-releases" content="off" />
+    <meta name="takt-product-analytics" content="off" />
+    <script defer src="/product-language.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Cipher",
+        "url": "https://163.5.229.100/en/cipher/",
+        "applicationCategory": "CommunicationApplication",
+        "operatingSystem": "macOS 13+ (offline build)",
+        "softwareVersion": "1.0",
+        "downloadUrl": "https://163.5.229.100/cipher/downloads/Cipher-Offline-Mac.zip"
+      }
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <a class="wordmark" href="#top"
+        ><img
+          src="/cipher/art/app-icon-96.png"
+          width="32"
+          height="32"
+          alt=""
+        />Cipher</a
+      >
+      <nav aria-label="Cipher">
+        <a
+          class="locale"
+          lang="ru"
+          hreflang="ru"
+          href="/cipher/"
+          aria-label="RU: Русский"
+          >RU</a
+        >
+        <a class="header-download" href="#download"
+          >Download for Mac<svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            fill="none"
+          >
+            <path
+              d="M2.5 8h10m-4-4 4 4-4 4"
+              stroke="currentColor"
+              stroke-width="1.25"
+            /></svg
+        ></a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="flight continuous">
+        <div class="cipher-scene flight-scene" aria-hidden="true">
+          <picture>
+            <source
+              media="(max-width: 760px)"
+              srcset="/cipher/art/flight-phone.webp"
+            />
+            <img
+              src="/cipher/art/flight-wide.webp"
+              alt=""
+              width="640"
+              height="400"
+              fetchpriority="high"
+            />
+          </picture>
+          <div class="flight-frames">
+            <span class="flight-frame"></span><span class="flight-frame"></span>
+          </div>
+          <canvas></canvas><span class="echo"></span>
+        </div>
+        <div class="flight-copy">
+          <section class="hero" aria-labelledby="headline">
+            <div class="hero-copy">
+              <h1 id="headline">A space<br /><em>for two.</em></h1>
+              <p>
+                Try the offline Cipher chat. Messages stay in this tab. A
+                separate Mac build is available.
+              </p>
+              <a class="pulse-link" href="#chat"
+                >Try the chat<svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
+                  <path
+                    d="M2.5 8h10m-4-4 4 4-4 4"
+                    stroke="currentColor"
+                    stroke-width="1.25"
+                  /></svg
+              ></a>
+            </div>
+          </section>
+          <div class="flight-runway">
+            <div class="flight-dialogue">
+              <p>Are you there?</p>
+              <p>I’m here.</p>
+            </div>
+          </div>
+          <section class="conversation" id="chat" aria-labelledby="chat-title">
+            <div class="conversation-intro">
+              <h2 id="chat-title">Let’s<br />talk.</h2>
+              <p>
+                Type a message. The scene sends a pulse of light from one form
+                to the other, while your words stay in the chat.
+              </p>
+            </div>
+            <div class="chat">
+              <div class="chat-heading">
+                <span class="ava" aria-hidden="true">A</span>
+                <div><strong>Anya</strong><span>Demo · in this tab</span></div>
+                <button type="button" class="clear-chat" hidden>
+                  Reset demo
+                </button>
+              </div>
+              <div
+                class="transcript"
+                role="log"
+                tabindex="0"
+                aria-label="Messages"
+              >
+                <div class="b">
+                  <span class="statement"
+                    >Want to catch the sunrise by the sea?</span
+                  >
+
+                  <button
+                    type="button"
+                    class="heart"
+                    aria-label="React to message"
+                    aria-pressed="false"
+                  >
+                    ♡
+                  </button>
+                  <button type="button" class="reply">Reply</button>
+                </div>
+                <div class="b me">
+                  <span class="statement">At the lighthouse at five?</span>
+
+                  <button
+                    type="button"
+                    class="heart"
+                    aria-label="React to message"
+                    aria-pressed="false"
+                  >
+                    ♡
+                  </button>
+                  <button type="button" class="reply">Reply</button>
+                </div>
+                <div class="b">
+                  <span class="statement">I’ll bring coffee</span>
+                  <button
+                    type="button"
+                    class="heart love"
+                    data-react="initial"
+                    aria-pressed="true"
+                    aria-label="React to message"
+                  >
+                    ♥
+                  </button>
+                  <button type="button" class="reply">Reply</button>
+                </div>
+              </div>
+              <div class="quote-preview" hidden>
+                <span></span
+                ><button type="button" class="cancel" aria-label="Cancel reply">
+                  ×
+                </button>
+              </div>
+              <form class="compose" autocomplete="off" hidden>
+                <label class="sr" for="chat-input">Type a message</label>
+                <input
+                  id="chat-input"
+                  required
+                  maxlength="200"
+                  placeholder="Type a message"
+                  autocomplete="off"
+                />
+                <button type="submit" class="send-message">
+                  Send<svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M2.5 8h10m-4-4 4 4-4 4"
+                      stroke="currentColor"
+                      stroke-width="1.25"
+                    />
+                  </svg>
+                </button>
+              </form>
+              <p class="unavailable">
+                If the chat did not load, open the standalone demo.
+                <a class="try" href="/en/cipher/Cipher-demo.html"
+                  >Open standalone demo</a
+                >
+              </p>
+            </div>
+          </section>
+              <article id="privacy">
+        <h2>The conversation<br />stays here.</h2>
+        <p>
+          The browser demo doesn’t send or save your messages. Reload the page
+          to clear anything you added.
+        </p>
+      </article>
+      <section id="download" aria-labelledby="download-title">
+        <div class="key-image">
+          <img
+            src="/cipher/art/app-icon-96.png"
+            width="96"
+            height="96"
+            alt=""
+          />
+        </div>
+        <div class="install">
+          <h2 id="download-title">Download<br />Cipher.</h2>
+          <p>macOS 13 or later · Intel and Apple Silicon</p>
+          <a
+            class="pulse-link"
+            download
+            href="/cipher/downloads/Cipher-Offline-Mac.zip"
+            >Download ZIP · 2.9 MB<svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+            >
+              <path
+                d="M2.5 8h10m-4-4 4 4-4 4"
+                stroke="currentColor"
+                stroke-width="1.25"
+              /></svg
+          ></a>
+          <a class="try" href="/en/cipher/Cipher-demo.html"
+            >Open standalone demo</a
+          >
+          <small
+            >This build has no Developer ID signature or Apple notarization.
+            macOS may block it from opening.</small
+          >
+        </div>
+      </section>
+      <div class="support">
+        <section>
+          <h2>Version history</h2>
+          <p>
+            <strong>1.0</strong> · Offline build for Mac and a browser demo.
+            Online chats aren’t available in this release.
+          </p>
+          <div class="managed-releases" data-product="cipher" hidden></div>
+        </section>
+        <section id="faq">
+          <h2>FAQ</h2>
+          <details>
+            <summary>Can I message someone else?</summary>
+            <p>
+              No. The Mac build lets you try the interface in a local chat. This
+              version does not support online conversations.
+            </p>
+          </details>
+          <details>
+            <summary>Does the demo work without WebGL?</summary>
+            <p>
+              Yes. The chat works without WebGL. A lightweight sequence replaces
+              live 3D as you scroll. Reduced-motion mode shows a still image.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Can I use the demo without an internet connection?
+            </summary>
+            <p>
+              Yes. Download the standalone HTML file and open it in your
+              browser.
+            </p>
+          </details>
+          <a class="try standalone" download href="/en/cipher/Cipher-demo.html"
+            >Download the HTML demo</a
+          >
+        </section>
+      </div>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <span class="wordmark"
+        ><img
+          src="/cipher/art/app-icon-96.png"
+          width="32"
+          height="32"
+          alt=""
+        />Cipher</span
+      >
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

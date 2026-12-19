@@ -2,256 +2,418 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Aether — умные очки HeyCyan и iPhone</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aether — приложение для умных очков</title>
     <meta
       name="description"
-      content="Знакомство с прототипом Aether для iOS. Подключение очков, заряд и съёмка."
+      content="Прототип Aether для очков HeyCyan: подключение, заряд и фотографии. Изучите 3D-модель и попробуйте съёмку без реального устройства."
     />
-    <meta name="theme-color" content="#f6f7f1" />
-    <meta property="og:title" content="Aether — умные очки HeyCyan и iPhone" />
+    <meta name="theme-color" content="#eef3ef" />
+    <link rel="canonical" href="https://163.5.229.100/aether/" />
+    <link rel="alternate" hreflang="ru" href="https://163.5.229.100/aether/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://163.5.229.100/en/aether/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://163.5.229.100/aether/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://163.5.229.100/aether/" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="Aether" />
+    <meta property="og:title" content="Aether — приложение для умных очков" />
     <meta
       property="og:description"
-      content="Знакомство с прототипом Aether для iOS. Подключение очков, заряд и съёмка."
+      content="Прототип Aether для очков HeyCyan: подключение, заряд и фотографии. Изучите 3D-модель и попробуйте съёмку без реального устройства."
     />
-    <link rel="icon" href="art/icon.svg" />
-    <link rel="preload" href="art/hero.webp" as="image" />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="app.js"></script>
+    <meta
+      property="og:image"
+      content="https://163.5.229.100/aether/art/optics-front.webp"
+    />
+    <meta property="og:image:type" content="image/webp" />
+    <meta
+      property="og:image:alt"
+      content="Концепт умных очков: графитовая оправа, линзы и дужки"
+    />
+    <link rel="icon" href="/aether/art/icon.svg" />
+    <link rel="stylesheet" href="/aether/style.css?v=6" />
+    <script defer src="/product-language.js"></script>
+    <script type="module" src="/aether/app.js?v=6"></script>
+    <meta name="takt-public-releases" content="off" />
+    <meta name="takt-product-analytics" content="off" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Aether",
+        "url": "https://163.5.229.100/aether/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "iOS Simulator 17+ in Xcode on macOS",
+        "softwareVersion": "0.2",
+        "downloadUrl": "https://163.5.229.100/aether/downloads/Aether-0.2-Simulator.zip"
+      }
+    </script>
   </head>
   <body id="top">
-    <header>
-      <div class="logo">
-        <svg
-          aria-hidden="true"
-          width="58"
+    <a class="skip" href="#main">К основной части</a>
+    <header class="mast">
+      <a class="identity" href="#top" aria-label="Aether"
+        ><svg
           viewBox="0 0 84 38"
+          width="48"
+          height="23"
           fill="none"
           stroke="currentColor"
-          stroke-width="6"
-        >
-          <circle cx="22" cy="19" r="15" />
-          <circle cx="62" cy="19" r="15" />
-          <path d="M37 19h10M0 19h7m70 0h7" /></svg
-        >Aether
-      </div>
-      <nav aria-label="Об Aether">
-        <a href="#features">Возможности</a
-        ><a href="#development">Ход разработки</a>
-      </nav>
-      <a class="status" href="#download"
-        >Скачать <span aria-hidden="true">↓</span></a
-      >
-    </header>
-    <main>
-      <div class="hero">
-        <div
-          class="frames"
-          role="group"
-          aria-label="Художественные иллюстрации"
-        >
-          <img
-            class="active"
-            src="art/hero.webp"
-            alt="В линзах умных очков отражаются горы"
-            fetchpriority="high"
-          /><img
-            src="art/trail.webp"
-            alt="Тропа над облаками"
-            loading="lazy"
-            aria-hidden="true"
-          /><img
-            src="art/lake.webp"
-            alt="Озеро у подножия гор"
-            loading="lazy"
-            aria-hidden="true"
-          />
-        </div>
-        <svg
+          stroke-width="4"
           aria-hidden="true"
-          class="mark"
-          viewBox="0 0 84 84"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
         >
-          <path d="M2 23V2h21m38 0h21v21m0 38v21H61m-38 0H2V61" />
-        </svg>
-        <div class="tag">
-          <div class="label">
-            <svg
-              aria-hidden="true"
-              width="26"
-              height="22"
-              viewBox="0 0 26 22"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-            >
-              <rect x="1" y="3" width="24" height="16" rx="4" />
-              <circle cx="13" cy="11" r="4.5" /></svg
-            >Прототип для iOS · HeyCyan
-          </div>
-          <h1>Твой взгляд.<br />Твой кадр.</h1>
-          <a class="cta" href="#features"
-            >Как это работает
-            <svg
-              aria-hidden="true"
-              width="21"
-              height="21"
-              viewBox="0 0 22 22"
-              stroke="currentColor"
-              stroke-width="2"
-              fill="none"
-            >
-              <path d="M11 1v19m-8-8 8 8 8-8" /></svg
-          ></a>
-        </div>
-        <button class="shot" aria-label="Следующий кадр">
-          <span>01　/　03</span><b aria-hidden="true"></b></button
-        ><span class="sr" role="status"></span>
+          <path d="M3 16h5m29 0c3-4 7-4 10 0m29 0h5" />
+          <path
+            d="M9 10c6-5 25-6 28 1s-3 19-9 22S9 29 8 21s-2-8 1-11zm66 0c-6-5-25-6-28 1s3 19 9 22 19-4 20-12 2-8-1-11Z"
+          /></svg
+        ><span>Aether</span></a
+      >
+      <nav aria-label="Навигация по Aether">
+        <a href="#optics">Оптика</a><a href="#gallery">Съёмка</a
+        ><a href="#features">Приложение</a>
+      </nav>
+      <div class="mast-actions">
+        <a
+          class="locale"
+          href="/en/aether/"
+          lang="en"
+          hreflang="en"
+          aria-label="English"
+          >EN</a
+        ><a class="anchor" href="#download"
+          >Загрузки <span aria-hidden="true">↓</span></a
+        >
       </div>
-      <section id="features">
-        <div class="phone">
-          <svg
-            aria-hidden="true"
-            width="58"
-            viewBox="0 0 84 38"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="6"
-          >
-            <circle cx="22" cy="19" r="15" />
-            <circle cx="62" cy="19" r="15" />
-            <path d="M37 19h10M0 19h7m70 0h7" /></svg
-          ><img
-            src="art/app.webp"
-            alt="Поиск очков в приложении Aether"
+    </header>
+    <main id="main">
+      <section class="optical flight journey" id="optics" aria-labelledby="headline">
+        <div class="flight-pin" id="view">
+          <div class="flight-field" aria-hidden="true">
+            <picture class="flight-still">
+              <source
+                media="(orientation: portrait)"
+                srcset="/aether/art/flight/start-phone.webp"
+              />
+              <img
+                class="flight-poster"
+                src="/aether/art/flight/start-wide.webp"
+                width="1408"
+                height="576"
+                alt=""
+                fetchpriority="high"
+              />
+            </picture>
+            <img class="flight-sequence" alt="" hidden />
+            <canvas class="flight-canvas"></canvas>
+            <picture class="scenery"><source media="(max-aspect-ratio: 4/5)" srcset="/aether/art/trail-portrait.webp"><img class="flight-world"
+              src="/aether/art/trail.webp"
+              width="1586"
+              height="992"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              hidden
+            /></picture>
+          </div>
+          <div class="hero-copy">
+            <h1 id="headline">Увидеть мир<br />иначе.</h1>
+            <div>
+              <p>Aether — прототип для очков HeyCyan. От оправы до кадра.</p>
+              <a class="text-link" href="#gallery"
+                >К учебной съёмке <span aria-hidden="true">↘</span></a
+              >
+            </div>
+          </div>
+          <div class="flight-cues" aria-hidden="true" hidden>
+            <p class="flight-cue flight-cue-rim" data-flight-cue="rim" hidden>
+              Прямо перед глазами.
+            </p>
+            <p class="flight-cue flight-cue-view" data-flight-cue="view" hidden>
+              <span>Сохрани</span> <span>этот вид.</span>
+            </p>
+          </div>
+          <div class="flight-tools" hidden>
+            <button type="button" class="launch">Осмотреть модель</button>
+          </div>
+          <div class="flight-viewfinder" hidden>
+            <div class="viewfinder-marks" aria-hidden="true"></div>
+            <div
+              class="flight-actions"
+              role="group"
+              aria-label="Учебный видоискатель"
+            >
+              <div class="scenes">
+                <button
+                  type="button"
+                  data-film-scene="trail"
+                  aria-pressed="true"
+                >
+                  Горная тропа
+                </button>
+                <button
+                  type="button"
+                  data-film-scene="lake"
+                  aria-pressed="false"
+                >
+                  Тихое озеро
+                </button>
+              </div>
+              <button type="button" class="flight-shutter">Сделать кадр</button>
+              <a href="#gallery" class="flight-gallery"
+                >Галерея <span aria-hidden="true">↘</span></a
+              >
+              <img class="flight-last" width="64" height="43" alt="" hidden />
+              <p class="sr flight-status" role="status"></p>
+            </div>
+          </div>
+          <aside class="flight-inspect" aria-label="Ракурс" hidden>
+            <div role="group" class="flight-angle" aria-label="Ракурс">
+              <button type="button" aria-pressed="true" data-view="0">
+                Оправа
+              </button>
+              <button type="button" aria-pressed="false" data-view="1">
+                Дужки
+              </button>
+              <button type="button" aria-pressed="false" data-view="2">
+                Камера
+              </button>
+            </div>
+            <label
+              >Поворот
+              <input class="turn" type="range" min="-62" max="62" value="0"
+            /></label>
+            <label
+              >Приближение
+              <input class="scale" type="range" min="90" max="145" value="100"
+            /></label>
+            <button type="button" class="flight-reset" hidden>
+              Сбросить ракурс
+            </button>
+            <button type="button" class="flight-exit">
+              Вернуться к пролёту
+            </button>
+            <p>Художественная модель, не точная копия HeyCyan.</p>
+          </aside>
+        </div>
+      <div class="approach" aria-hidden="true"></div>
+
+      <section
+        class="field"
+        id="gallery"
+        aria-labelledby="camera-title"
+        tabindex="-1"
+      >
+        <div class="field-copy">
+          <h2 id="camera-title">Снимите пробный кадр.</h2>
+          <div>
+            <p>
+              Выберите подготовленный пейзаж и нажмите на затвор. Снимок
+              появится в галерее этого демо. Камера и Bluetooth не используются.
+            </p>
+            <p class="flight-reading">
+              <span>Прямо перед глазами.</span> <span>Сохрани этот вид.</span>
+            </p>
+          </div>
+        </div>
+        <div class="finder" aria-label="Учебный видоискатель">
+          <picture class="scenery"><source media="(max-aspect-ratio: 4/5)" srcset="/aether/art/trail-portrait.webp"><img crossorigin="anonymous"
+            src="/aether/art/trail.webp"
+            width="1586"
+            height="992"
+            alt="Горная тропа"
             loading="lazy"
+            decoding="async"
+          /></picture>
+          <div class="reticle" aria-hidden="true"></div>
+          <div class="flash" aria-hidden="true"></div>
+        </div>
+        <div class="finder-controls" hidden>
+          <div class="scenes" role="group" aria-label="Выбрать сцену">
+            <button type="button" data-scene="trail" aria-pressed="true">
+              Горная тропа
+            </button>
+            <button type="button" data-scene="lake" aria-pressed="false">
+              Тихое озеро
+            </button>
+          </div>
+          <button type="button" class="shutter">
+            <span aria-hidden="true"></span>Сделать кадр
+          </button>
+        </div>
+        <noscript
+          ><p>
+            Для работы затвора нужен JavaScript. Можно открыть самостоятельное
+            демо или скачать его.
+          </p></noscript
+        >
+        <div class="samples" hidden>
+          <div class="samples-heading">
+            <h3>Демонстрационная галерея</h3>
+            <button class="clear" type="button" hidden>Очистить галерею</button>
+          </div>
+          <p class="gallery-empty">Здесь появятся ваши пробные снимки.</p>
+          <div class="photo-strip"></div>
+          <dialog class="photo-detail">
+            <form method="dialog">
+              <button class="dismiss" value="close" aria-label="Закрыть">
+                ×
+              </button>
+            </form>
+            <img alt="" />
+            <p></p>
+          </dialog>
+          <p class="sr" role="status"></p>
+        </div>
+      </section>
+      <section class="app" id="features" aria-labelledby="app-title">
+        <div class="app-text">
+          <h2 id="app-title">Очки на связи.</h2>
+          <dl>
+            <div>
+              <dt>Подключение</dt>
+              <dd>
+                Откройте приложение рядом с очками и выберите устройство по
+                Bluetooth.
+              </dd>
+            </div>
+            <div>
+              <dt>Заряд</dt>
+              <dd>
+                После подключения можно проверить уровень заряда перед выходом.
+              </dd>
+            </div>
+            <div>
+              <dt>Снимки</dt>
+              <dd>
+                В Aether есть отдельная галерея. Полный импорт кадров на iPhone
+                ещё проходит проверку.
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="phone">
+          <img
+            src="/aether/art/app.webp"
             width="1206"
             height="2622"
+            alt="Реальный экран поиска очков в Aether"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </section>
+      <aside class="development" id="development">
+        <h2>Что уже проверили</h2>
+        <div>
+          <p>
+            Прототип запускали на iPhone. На Mac получили заряд очков и
+            выполнили команду съёмки.
+          </p>
+          <p>
+            Передача кадра в галерею iPhone и ассистент остаются в разработке.
+          </p>
+        </div>
+      </aside>
+      <section class="download" id="download" aria-labelledby="download-title">
+        <div class="download-lead">
+          <h2 id="download-title">Попробуйте без очков.</h2>
+          <img
+            src="/aether/art/optics-side.webp"
+            width="1440"
+            height="804"
+            loading="lazy"
+            decoding="async"
+            alt=""
           />
         </div>
-        <div>
-          <div class="label">Aether　 /　 iPhone</div>
-          <h2>Очки на связи.</h2>
-          <div class="item">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#151714"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+        <div class="download-options">
+          <div>
+            <h3>Браузерное демо</h3>
+            <p>
+              Подключите виртуальные очки и проверьте интерфейс. Настоящее
+              устройство не нужно.
+            </p>
+            <a class="solid" href="/aether/downloads/Aether-demo.html"
+              >Открыть демо <span aria-hidden="true">↗</span></a
             >
-              <path d="M5 5l14 12-7 5V2l7 5-14 12" />
-            </svg>
-            <div>
-              <h3>Поиск по Bluetooth</h3>
-              <p>Открой Aether рядом с очками и выбери своё устройство.</p>
-            </div>
+            <a
+              class="text-link"
+              href="/aether/downloads/Aether-demo.html"
+              download
+              >Скачать HTML <span aria-hidden="true">↓</span></a
+            >
           </div>
-          <div class="item">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#151714"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M2 6h18v12H2zM23 10v4M5 9v6m3-6v6m3-6v6" />
-            </svg>
-            <div>
-              <h3>Заряд очков</h3>
-              <p>Узнай перед прогулкой, пора ли заряжать очки.</p>
-            </div>
-          </div>
-          <div class="item">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#151714"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M2 6h5l2-3h6l2 3h5v15H2z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"
-              />
-            </svg>
-            <div>
-              <h3>Снимки</h3>
-              <p>
-                Для фотографий в приложении есть отдельная галерея. Импорт по
-                Wi-Fi пока проходит тестирование.
-              </p>
-            </div>
+          <div>
+            <h3>Для iOS Simulator</h3>
+            <p>
+              Требуется Mac с Xcode и iOS Simulator 17 или новее. Распакуйте
+              архив и перетащите Aether.app в открытый симулятор.
+            </p>
+            <a
+              class="solid"
+              href="/aether/downloads/Aether-0.2-Simulator.zip"
+              download
+              >Скачать ZIP для симулятора <span aria-hidden="true">↓</span></a
+            ><small>0.2 · 485 КБ · Не устанавливается на iPhone</small>
           </div>
         </div>
       </section>
-      <article id="development">
-        <h2>Что уже<br />работает?</h2>
+      <section class="support">
         <div>
+          <h2>История версий</h2>
           <p>
-            Прототип запускается на iPhone. На Mac уже удалось получить данные о
-            заряде очков и сделать снимок по команде.
+            0.2 · Демо и сборка для iOS Simulator. Раньше проект назывался
+            LigLens.
           </p>
-          <p>
-            Следующий шаг — проверить весь путь на iPhone, от нажатия на затвор
-            до появления кадра в галерее.
-          </p>
+          <div class="managed-releases" data-product="aether" hidden></div>
         </div>
-      </article>
-      <div id="download">
-        <div>
-          <div class="label">Aether　 /　 0.2</div>
-          <h2>Попробуй<br />без очков.</h2>
+        <div id="faq">
+          <h2>Вопросы</h2>
+          <details>
+            <summary>Можно установить на iPhone?</summary>
+            <p>
+              Публичной сборки для iPhone пока нет. Архив рассчитан только на
+              iOS Simulator в Xcode на Mac.
+            </p>
+          </details>
+          <details>
+            <summary>Все модели HeyCyan поддерживаются?</summary>
+            <p>
+              Проект находится в разработке. Универсальную совместимость пока не
+              подтвердили.
+            </p>
+          </details>
         </div>
-        <div>
-          <h3>Демо в браузере</h3>
-          <p>
-            Подключи виртуальные очки и сделай пробный кадр. Bluetooth и камера
-            не понадобятся.
-          </p>
-          <div class="choices">
-            <a class="cta" href="downloads/Aether-demo.html">Открыть демо ↗</a
-            ><a class="save" download href="downloads/Aether-demo.html"
-              >Скачать демо ↓</a
-            >
-          </div>
-          <h3>Для разработчиков</h3>
-          <p>
-            Сборка для симулятора iOS 17 и новее в Xcode на Mac. Распакуй ZIP и
-            перетащи Aether.app в открытый симулятор. На iPhone этот файл
-            установить нельзя.
-          </p>
-          <a class="save" download href="downloads/Aether-0.2-Simulator.zip"
-            >Скачать для симулятора ↓</a
-          >
-          <small>ZIP · 485 КБ · Публичной версии для iPhone пока нет</small>
-        </div>
-      </div>
+      </section>
+    </section>
     </main>
     <footer>
-      <div class="logo">
-        <svg
-          aria-hidden="true"
-          width="58"
+      <a class="identity" href="#top"
+        ><svg
           viewBox="0 0 84 38"
+          width="48"
+          height="23"
           fill="none"
           stroke="currentColor"
-          stroke-width="6"
+          stroke-width="4"
+          aria-hidden="true"
         >
-          <circle cx="22" cy="19" r="15" />
-          <circle cx="62" cy="19" r="15" />
-          <path d="M37 19h10M0 19h7m70 0h7" /></svg
-        >Aether
-      </div>
-      <a href="#top">Наверх ↑</a>
+          <path d="M3 16h5m29 0c3-4 7-4 10 0m29 0h5" />
+          <path
+            d="M9 10c6-5 25-6 28 1s-3 19-9 22S9 29 8 21s-2-8 1-11zm66 0c-6-5-25-6-28 1s3 19 9 22 19-4 20-12 2-8-1-11Z"
+          /></svg
+        ><span>Aether</span></a
+      ><a href="/">На сайт ТАКТ ↗</a><a href="#top">Наверх ↑</a>
     </footer>
   </body>
 </html>

@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aether — a companion for smart glasses</title>
+    <meta
+      name="description"
+      content="An Aether prototype for HeyCyan smart glasses: pairing, battery and photos. Explore the 3D study and take a sample shot without hardware."
+    />
+    <meta name="theme-color" content="#eef3ef" />
+    <link rel="canonical" href="https://163.5.229.100/en/aether/" />
+    <link rel="alternate" hreflang="ru" href="https://163.5.229.100/aether/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://163.5.229.100/en/aether/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://163.5.229.100/aether/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://163.5.229.100/en/aether/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:site_name" content="Aether" />
+    <meta
+      property="og:title"
+      content="Aether — a companion for smart glasses"
+    />
+    <meta
+      property="og:description"
+      content="An Aether prototype for HeyCyan smart glasses: pairing, battery and photos. Explore the 3D study and take a sample shot without hardware."
+    />
+    <meta
+      property="og:image"
+      content="https://163.5.229.100/aether/art/optics-front.webp"
+    />
+    <meta property="og:image:type" content="image/webp" />
+    <meta
+      property="og:image:alt"
+      content="Smart glasses concept showing the graphite frame, lenses and arms"
+    />
+    <link rel="icon" href="/aether/art/icon.svg" />
+    <link rel="stylesheet" href="/aether/style.css?v=6" />
+    <script defer src="/product-language.js"></script>
+    <script type="module" src="/aether/app.js?v=6"></script>
+    <meta name="takt-public-releases" content="off" />
+    <meta name="takt-product-analytics" content="off" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Aether",
+        "url": "https://163.5.229.100/en/aether/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "iOS Simulator 17+ in Xcode on macOS",
+        "softwareVersion": "0.2",
+        "downloadUrl": "https://163.5.229.100/aether/downloads/Aether-0.2-Simulator.zip"
+      }
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <a class="identity" href="#top" aria-label="Aether"
+        ><svg
+          viewBox="0 0 84 38"
+          width="48"
+          height="23"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+          aria-hidden="true"
+        >
+          <path d="M3 16h5m29 0c3-4 7-4 10 0m29 0h5" />
+          <path
+            d="M9 10c6-5 25-6 28 1s-3 19-9 22S9 29 8 21s-2-8 1-11zm66 0c-6-5-25-6-28 1s3 19 9 22 19-4 20-12 2-8-1-11Z"
+          /></svg
+        ><span>Aether</span></a
+      >
+      <nav aria-label="Aether navigation">
+        <a href="#optics">Optics</a><a href="#gallery">Viewfinder</a
+        ><a href="#features">App</a>
+      </nav>
+      <div class="mast-actions">
+        <a
+          class="locale"
+          href="/aether/"
+          lang="ru"
+          hreflang="ru"
+          aria-label="Русский"
+          >RU</a
+        ><a class="anchor" href="#download"
+          >Downloads <span aria-hidden="true">↓</span></a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <section class="optical flight journey" id="optics" aria-labelledby="headline">
+        <div class="flight-pin" id="view">
+          <div class="flight-field" aria-hidden="true">
+            <picture class="flight-still">
+              <source
+                media="(orientation: portrait)"
+                srcset="/aether/art/flight/start-phone.webp"
+              />
+              <img
+                class="flight-poster"
+                src="/aether/art/flight/start-wide.webp"
+                width="1408"
+                height="576"
+                alt=""
+                fetchpriority="high"
+              />
+            </picture>
+            <img class="flight-sequence" alt="" hidden />
+            <canvas class="flight-canvas"></canvas>
+            <picture class="scenery"><source media="(max-aspect-ratio: 4/5)" srcset="/aether/art/trail-portrait.webp"><img class="flight-world"
+              src="/aether/art/trail.webp"
+              width="1586"
+              height="992"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              hidden
+            /></picture>
+          </div>
+          <div class="hero-copy">
+            <h1 id="headline">See the world<br />differently.</h1>
+            <div>
+              <p>
+                Aether is a prototype for HeyCyan glasses. From frame to
+                photograph.
+              </p>
+              <a class="text-link" href="#gallery"
+                >Skip to viewfinder <span aria-hidden="true">↘</span></a
+              >
+            </div>
+          </div>
+          <div class="flight-cues" aria-hidden="true" hidden>
+            <p class="flight-cue flight-cue-rim" data-flight-cue="rim" hidden>
+              Right before your eyes.
+            </p>
+            <p class="flight-cue flight-cue-view" data-flight-cue="view" hidden>
+              <span>Keep</span> <span>this view.</span>
+            </p>
+          </div>
+          <div class="flight-tools" hidden>
+            <button type="button" class="launch">Inspect the model</button>
+          </div>
+          <div class="flight-viewfinder" hidden>
+            <div class="viewfinder-marks" aria-hidden="true"></div>
+            <div
+              class="flight-actions"
+              role="group"
+              aria-label="Practice viewfinder"
+            >
+              <div class="scenes">
+                <button
+                  type="button"
+                  data-film-scene="trail"
+                  aria-pressed="true"
+                >
+                  Mountain trail
+                </button>
+                <button
+                  type="button"
+                  data-film-scene="lake"
+                  aria-pressed="false"
+                >
+                  Quiet lake
+                </button>
+              </div>
+              <button type="button" class="flight-shutter">Take a photo</button>
+              <a href="#gallery" class="flight-gallery"
+                >Gallery <span aria-hidden="true">↘</span></a
+              >
+              <img class="flight-last" width="64" height="43" alt="" hidden />
+              <p class="sr flight-status" role="status"></p>
+            </div>
+          </div>
+          <aside class="flight-inspect" aria-label="Angle" hidden>
+            <div role="group" class="flight-angle" aria-label="Angle">
+              <button type="button" aria-pressed="true" data-view="0">
+                Frame
+              </button>
+              <button type="button" aria-pressed="false" data-view="1">
+                Temples
+              </button>
+              <button type="button" aria-pressed="false" data-view="2">
+                Camera
+              </button>
+            </div>
+            <label
+              >Rotation
+              <input class="turn" type="range" min="-62" max="62" value="0"
+            /></label>
+            <label
+              >Zoom
+              <input class="scale" type="range" min="90" max="145" value="100"
+            /></label>
+            <button type="button" class="flight-reset" hidden>
+              Reset view
+            </button>
+            <button type="button" class="flight-exit">
+              Return to the flight
+            </button>
+            <p>A concept model, not an exact model of HeyCyan glasses.</p>
+          </aside>
+        </div>
+      <div class="approach" aria-hidden="true"></div>
+
+      <section
+        class="field"
+        id="gallery"
+        aria-labelledby="camera-title"
+        tabindex="-1"
+      >
+        <div class="field-copy">
+          <h2 id="camera-title">Take a sample shot.</h2>
+          <div>
+            <p>
+              Pick a sample landscape and press the shutter. Your photo appears
+              in this demo gallery. No camera or Bluetooth access.
+            </p>
+            <p class="flight-reading">
+              <span>Right before your eyes.</span> <span>Keep this view.</span>
+            </p>
+          </div>
+        </div>
+        <div class="finder" aria-label="Demo viewfinder">
+          <picture class="scenery"><source media="(max-aspect-ratio: 4/5)" srcset="/aether/art/trail-portrait.webp"><img crossorigin="anonymous"
+            src="/aether/art/trail.webp"
+            width="1586"
+            height="992"
+            alt="Mountain trail"
+            loading="lazy"
+            decoding="async"
+          /></picture>
+          <div class="reticle" aria-hidden="true"></div>
+          <div class="flash" aria-hidden="true"></div>
+        </div>
+        <div class="finder-controls" hidden>
+          <div class="scenes" role="group" aria-label="Choose a scene">
+            <button type="button" data-scene="trail" aria-pressed="true">
+              Mountain trail
+            </button>
+            <button type="button" data-scene="lake" aria-pressed="false">
+              Quiet lake
+            </button>
+          </div>
+          <button type="button" class="shutter">
+            <span aria-hidden="true"></span>Take a photo
+          </button>
+        </div>
+        <noscript
+          ><p>
+            The shutter requires JavaScript. You can still open or download the
+            standalone demo.
+          </p></noscript
+        >
+        <div class="samples" hidden>
+          <div class="samples-heading">
+            <h3>Demo gallery</h3>
+            <button class="clear" type="button" hidden>Clear gallery</button>
+          </div>
+          <p class="gallery-empty">Your sample shots will appear here.</p>
+          <div class="photo-strip"></div>
+          <dialog class="photo-detail">
+            <form method="dialog">
+              <button class="dismiss" value="close" aria-label="Close">
+                ×
+              </button>
+            </form>
+            <img alt="" />
+            <p></p>
+          </dialog>
+          <p class="sr" role="status"></p>
+        </div>
+      </section>
+      <section class="app" id="features" aria-labelledby="app-title">
+        <div class="app-text">
+          <h2 id="app-title">Glasses connected.</h2>
+          <dl>
+            <div>
+              <dt>Pairing</dt>
+              <dd>
+                Open Aether near your glasses and select your device over
+                Bluetooth.
+              </dd>
+            </div>
+            <div>
+              <dt>Battery</dt>
+              <dd>
+                Once connected, check the battery level before you head out.
+              </dd>
+            </div>
+            <div>
+              <dt>Photos</dt>
+              <dd>
+                Aether has a dedicated photo gallery. Full import to iPhone is
+                still being tested.
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="phone">
+          <img
+            src="/aether/art/app.webp"
+            width="1206"
+            height="2622"
+            alt="Aether’s actual device discovery screen"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </section>
+      <aside class="development" id="development">
+        <h2>What we’ve tested</h2>
+        <div>
+          <p>
+            The prototype has run on iPhone. On a Mac, we read the glasses’
+            battery level and issued the shutter command.
+          </p>
+          <p>
+            Transfer to the iPhone photo gallery and the assistant are still in
+            development.
+          </p>
+        </div>
+      </aside>
+      <section class="download" id="download" aria-labelledby="download-title">
+        <div class="download-lead">
+          <h2 id="download-title">Try it without glasses.</h2>
+          <img
+            src="/aether/art/optics-side.webp"
+            width="1440"
+            height="804"
+            loading="lazy"
+            decoding="async"
+            alt=""
+          />
+        </div>
+        <div class="download-options">
+          <div>
+            <h3>Browser demo</h3>
+            <p>
+              Connect virtual glasses and try the interface. No hardware needed.
+            </p>
+            <a class="solid" href="/en/aether/Aether-demo.html"
+              >Open demo <span aria-hidden="true">↗</span></a
+            >
+            <a class="text-link" href="/en/aether/Aether-demo.html" download
+              >Download HTML <span aria-hidden="true">↓</span></a
+            >
+          </div>
+          <div>
+            <h3>For iOS Simulator</h3>
+            <p>
+              Requires a Mac with Xcode and iOS Simulator 17 or later. Unzip the
+              file and drag Aether.app into the open simulator.
+            </p>
+            <a
+              class="solid"
+              href="/aether/downloads/Aether-0.2-Simulator.zip"
+              download
+              >Download Simulator ZIP <span aria-hidden="true">↓</span></a
+            ><small>0.2 · 485 KB · Not installable on iPhone</small>
+          </div>
+        </div>
+      </section>
+      <section class="support">
+        <div>
+          <h2>Version history</h2>
+          <p>
+            0.2 · Browser demo and iOS Simulator build. The project was
+            previously named LigLens.
+          </p>
+          <div class="managed-releases" data-product="aether" hidden></div>
+        </div>
+        <div id="faq">
+          <h2>Questions</h2>
+          <details>
+            <summary>Can I install it on iPhone?</summary>
+            <p>
+              There is no public iPhone build yet. The ZIP is only for iOS
+              Simulator in Xcode on a Mac.
+            </p>
+          </details>
+          <details>
+            <summary>Does it support every HeyCyan model?</summary>
+            <p>
+              Aether is in development. Compatibility across all models has not
+              been confirmed.
+            </p>
+          </details>
+        </div>
+      </section>
+    </section>
+    </main>
+    <footer>
+      <a class="identity" href="#top"
+        ><svg
+          viewBox="0 0 84 38"
+          width="48"
+          height="23"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+          aria-hidden="true"
+        >
+          <path d="M3 16h5m29 0c3-4 7-4 10 0m29 0h5" />
+          <path
+            d="M9 10c6-5 25-6 28 1s-3 19-9 22S9 29 8 21s-2-8 1-11zm66 0c-6-5-25-6-28 1s3 19 9 22 19-4 20-12 2-8-1-11Z"
+          /></svg
+        ><span>Aether</span></a
+      ><a href="/en/">TAKT website ↗</a><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

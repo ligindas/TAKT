@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DropSSH — from Mac to server</title>
+    <meta
+      name="description"
+      content="Send files and folders to your server from the Mac menu bar. DropSSH for Apple Silicon and Intel."
+    />
+    <link rel="icon" href="/dropssh/icon-96.png" />
+    <meta name="theme-color" content="#f2f1e8" />
+    <link rel="canonical" href="https://163.5.229.100/en/dropssh/" />
+    <link rel="alternate" hreflang="ru" href="https://163.5.229.100/dropssh/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://163.5.229.100/en/dropssh/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://163.5.229.100/dropssh/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:site_name" content="DropSSH" />
+    <meta property="og:title" content="DropSSH — from Mac to server" />
+    <meta
+      property="og:description"
+      content="Send files and folders to your server from the Mac menu bar. DropSSH for Apple Silicon and Intel."
+    />
+    <meta property="og:url" content="https://163.5.229.100/en/dropssh/" />
+    <meta
+      property="og:image"
+      content="https://163.5.229.100/dropssh/icon.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="DropSSH app icon" />
+    <link rel="stylesheet" href="/dropssh/style.css?v=6" />
+    <script defer crossorigin="anonymous" src="/dropssh/story.js?v=6"></script>
+    <meta name="takt-public-releases" content="off" />
+    <meta name="takt-product-analytics" content="off" />
+    <script defer src="/product-language.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "DropSSH",
+        "url": "https://163.5.229.100/en/dropssh/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 13+",
+        "softwareVersion": "1.2.0",
+        "downloadUrl": [
+          "https://github.com/ligindas/DropSSH/releases/download/v1.2.0/DropSSH-1.2-Mac-Apple-Silicon.zip",
+          "https://github.com/ligindas/DropSSH/releases/download/v1.2.0/DropSSH-1.2-Mac-Intel.zip"
+        ]
+      }
+    </script>
+  </head>
+  <body id="top">
+    <main>
+      <section class="story" aria-labelledby="headline">
+        <div class="machine">
+          <header class="mast">
+            <a class="brand" href="#top"><img src="/dropssh/icon-ui.webp" width="32" height="32" alt="" />DropSSH</a>
+            <nav aria-label="DropSSH"><a href="#how">How it works</a><a href="https://github.com/ligindas/DropSSH">GitHub ↗</a></nav>
+            <div class="top-actions"><a lang="ru" hreflang="ru" href="/dropssh/" aria-label="Русский">RU</a><a class="button secondary" href="#download">Download ↓</a></div>
+          </header>
+          <div class="scene" aria-hidden="true">
+            <picture class="scene-poster">
+              <source media="(max-aspect-ratio: 43/50)" srcset="/dropssh/frames/touch.webp?v=6" />
+              <img src="/dropssh/frames/wide.webp?v=6" alt="" fetchpriority="high" decoding="async" width="800" height="500" />
+            </picture>
+            <canvas class="scene-frames"></canvas>
+            <canvas class="scene-live"></canvas>
+            <div class="route-type" hidden><span></span><p></p></div>
+          </div>
+          <div class="intro">
+            <h1 id="headline">From Finder<br>to your server.</h1>
+            <div class="intro-side"><p>Drop a file or folder on your Mac’s menu bar. DropSSH delivers it to the directory you chose over SSH.</p></div>
+          </div>
+          <div class="scene-bar">
+            <div hidden aria-hidden="true"><span class="scene-number"></span><span class="scene-chapter"></span></div>
+            <a class="button secondary story-skip" href="#demo">Try the demo <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="demo" id="demo" tabindex="-1" aria-labelledby="demo-heading">
+        <h2 id="demo-heading">Where should project.zip go?</h2>
+        <div class="demo-machine" role="group" aria-label="Demo file route" data-phase="idle">
+          <div class="machine-head">
+            <span class="machine-title"><span class="pilot"></span>Demo file route</span>
+            <label>Server folder <select class="destination-choice" disabled><option value="0">~/uploads</option><option value="1">~/staging</option></select></label>
+          </div>
+          <div class="workbench" id="drop-target">
+            <img class="demo-poster" src="/dropssh/demo-station.svg" width="1100" height="510" alt="Desktop sorting station with a Mac, a transfer route and two server folders" loading="lazy" decoding="async" />
+            <span class="demo-target" aria-hidden="true"></span>
+            <span class="demo-token" aria-hidden="true"></span>
+            <div class="route-labels" aria-hidden="true"><span>01 / MAC</span><span class="route-middle">02 / SSH</span><span>03 / SERVER</span></div>
+            <span class="drop-cue" aria-hidden="true">↓ Drop into DropSSH</span>
+          </div>
+          <div class="dispatch">
+            <button type="button" class="file" draggable="true" aria-label="Send the sample project.zip" disabled><span class="paper-icon" aria-hidden="true">↑</span><span>project.zip<span class="file-hint">Press or drag</span></span></button>
+            <div class="watch">
+              <strong class="transfer-state" role="status">Demo file ready to send</strong>
+              <progress max="100" value="0" aria-label="Demo file route"></progress>
+            </div>
+            <button type="button" class="button primary launch" disabled>Send project.zip <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <div class="caption"><p>Drag the blue file card into the station or press Send. The demo never reads or sends your files.</p><small>Demo · no server connection</small></div>
+      </section>
+      <section id="how" class="section handling">
+        <h2>Finder to the right folder.</h2>
+        <ol>
+          <li><span>01</span><div><h3>Set a destination</h3><p>Choose your SSH server and a writable folder. Settings stay in the Mac app.</p></div></li>
+          <li><span>02</span><div><h3>Pick up in Finder</h3><p>Drop a file or an entire folder on the menu bar arrow. There’s no need to leave Finder.</p></div></li>
+          <li><span>03</span><div><h3>See it arrive</h3><p>The menu panel shows progress and the result. If the name is taken, the app picks another one.</p></div></li>
+        </ol>
+      </section>
+      <section id="download" class="section download">
+        <div class="download-intro"><img src="/dropssh/icon-ui.webp" width="64" height="64" alt="" /><h2>Download DropSSH</h2><p>macOS 13 or later. Transfers require your own server and SSH key authentication.</p></div>
+        <div class="packages">
+          <div class="choices">
+          <a href="https://github.com/ligindas/DropSSH/releases/download/v1.2.0/DropSSH-1.2-Mac-Apple-Silicon.zip"><span><strong>Apple Silicon</strong><small>ARM64 · ZIP</small></span><b aria-hidden="true">↓</b></a>
+          <a href="https://github.com/ligindas/DropSSH/releases/download/v1.2.0/DropSSH-1.2-Mac-Intel.zip"><span><strong>Intel</strong><small>X86-64 · ZIP</small></span><b aria-hidden="true">↓</b></a>
+          </div>
+          <small>These locally signed builds are not notarized by Apple. The Apple Silicon build was cross-compiled and has not been tested on that hardware.</small><a class="textlink" href="https://github.com/ligindas/DropSSH#readme">Documentation and setup ↗</a>
+        </div>
+      </section>
+      <div class="section information">
+        <section><h2>Release notes</h2><p><strong>1.2.0</strong> · Separate Apple Silicon and Intel builds. Conflicting filenames are renamed automatically.</p><a class="textlink" href="https://github.com/ligindas/DropSSH/releases">Releases on GitHub ↗</a><div class="managed-releases" data-product="dropssh" hidden></div></section>
+        <section id="faq"><h2>Questions</h2><details><summary>How do I tell which Mac I have?</summary><p>Open Apple menu → About This Mac. Select Apple Silicon for an Apple M-series chip, or Intel for an Intel processor.</p></details><details><summary>Does the app need a server password?</summary><p>DropSSH uses system SSH with key authentication already configured. The site does not ask for access to your server.</p></details><details><summary>What does the demo send?</summary><p>Nothing. It shows a built-in sample crossing the station in your browser. No server is contacted.</p></details></section>
+      </div>
+    </main>
+    <footer><span>DropSSH</span><a href="#top">Back to top ↑</a></footer>
+  </body>
+</html>
